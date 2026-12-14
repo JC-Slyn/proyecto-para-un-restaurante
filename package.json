@@ -1,0 +1,25 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build --configLoader runner",
+        "dev": "vite",
+        "format": "npm run format:assets && npm run format:php && npm run format:views",
+        "format:php": "prettier --plugin=@prettier/plugin-php --write \"app/**/*.php\" \"config/**/*.php\" \"database/{migrations,factories,seeders}/**/*.php\" \"routes/*.php\" \"tests/**/*.php\" bootstrap/app.php bootstrap/providers.php",
+        "format:assets": "prettier --write \"resources/css/**/*.css\" \"resources/js/**/*.js\" \"tests/**/*.mjs\" vite.config.js",
+        "format:views": "blade-formatter --write \"resources/views/**/*.blade.php\"",
+        "format:check": "prettier --plugin=@prettier/plugin-php --check \"resources/css/**/*.css\" \"resources/js/**/*.js\" \"tests/**/*.mjs\" \"app/**/*.php\" \"config/**/*.php\" \"database/{migrations,factories,seeders}/**/*.php\" \"routes/*.php\" \"tests/**/*.php\" bootstrap/app.php bootstrap/providers.php vite.config.js && blade-formatter --check-formatted \"resources/views/**/*.blade.php\""
+    },
+    "devDependencies": {
+        "@popperjs/core": "^2.11.8",
+        "@prettier/plugin-php": "0.24.0",
+        "axios": "^1.11.0",
+        "blade-formatter": "1.44.4",
+        "bootstrap": "^5.3.8",
+        "concurrently": "^9.0.1",
+        "laravel-vite-plugin": "^2.0.0",
+        "prettier": "3.9.10",
+        "vite": "^7.0.7"
+    }
+}

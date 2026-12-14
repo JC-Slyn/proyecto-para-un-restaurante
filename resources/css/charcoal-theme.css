@@ -1,0 +1,1341 @@
+/* SUPERFICIES NEUTRAS — fondos grises, bordes y selección del menú lateral. */
+
+/* Paleta compartida: bosque, terracota, azul profundo y ocre. Superficies sólidas. */
+
+@media screen {
+    html[data-theme] body.app-appearance .app-shell .sidebar {
+        background: #171717;
+        border-color: #353535;
+        box-shadow: 5px 0 22px #0002;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .sidebar-brand {
+        background: #171717;
+        border-color: #353535;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .sidebar-nav {
+        scrollbar-color: #555 #171717;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .sidebar .nav-section {
+        color: #aaa;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .sidebar .nav-link {
+        color: #dedede;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .sidebar .nav-link.active {
+        color: #fff;
+        background: #3a3a3a;
+        border-color: #606060;
+        box-shadow: inset 3px 0 #c6c6c6;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .sidebar .nav-link:not(.active):hover {
+        background: #292929;
+        border-color: #494949;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .sidebar .nav-link:focus-visible {
+        outline: 2px solid #d1d1d1;
+        outline-offset: 3px;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .logout-button {
+        color: #e5e5e5;
+        background: #242424;
+        border-color: #494949;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .logout-button:hover {
+        background: #333;
+        border-color: #727272;
+    }
+
+    html[data-theme='dark'] body.app-appearance,
+    html[data-theme='dark'] body.app-appearance.dashboard-page {
+        --canvas-neutral: #000000;
+        --panel-neutral: #191919;
+        --raised-neutral: #242426;
+        --line-neutral: #353535;
+        --text-neutral: #f2eee8;
+        --muted-neutral: #bcb9b3;
+        --icon-teal: #a0bcb0;
+        --icon-green: #a2b99a;
+        --icon-red: #d99b89;
+        --icon-gold: #d3b480;
+        --icon-neutral: #c4bfb5;
+        --dash-accent: #a0bcb0;
+        --surface-raised: var(--raised-neutral);
+        --surface-border: var(--line-neutral);
+        --dash-bg: var(--canvas-neutral);
+        --dash-surface: var(--panel-neutral);
+        --dash-raised: var(--raised-neutral);
+        --dash-line: var(--line-neutral);
+        --dash-text: var(--text-neutral);
+        --dash-muted: var(--muted-neutral);
+        background: var(--canvas-neutral);
+        color: var(--text-neutral);
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell :is(.app-main, .content-wrap) {
+        background: var(--canvas-neutral);
+        color: var(--text-neutral);
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell .topbar {
+        background: #101010;
+        border-color: var(--line-neutral);
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap {
+        --workspace-focus: #c4c4c4;
+    }
+
+    html[data-theme='dark'] body.app-appearance :is(.topbar-subtitle, .user-role) {
+        color: var(--muted-neutral);
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell :is(.hamburger-button, .theme-picker) {
+        background: #252525;
+        border-color: #4a4a4a;
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell .theme-choice[aria-pressed='true'] {
+        background: #414141;
+        border-color: #777;
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell .theme-choice:hover {
+        background: #353535;
+    }
+
+    html[data-theme='dark'] body.app-appearance .user-avatar {
+        background: #353535;
+        color: #fff;
+        border-color: #666;
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(
+            .workspace-editor,
+            .category-form-card,
+            .category-list-card,
+            .order-form-card,
+            .service-detail-card,
+            .menu-catalog,
+            .report-panel,
+            .report-filter-card,
+            .dashboard-panel,
+            .product-image-dialog
+        ) {
+        background: var(--panel-neutral);
+        border-color: var(--line-neutral);
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(
+            .category-list-header,
+            .category-card-header,
+            .catalog-header,
+            .floor-tabs-header,
+            .report-panel-header,
+            .service-detail-card > header
+        ) {
+        background: #252525;
+        border-color: var(--line-neutral);
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(
+            .category-toolbar,
+            .product-toolbar,
+            .user-toolbar,
+            .order-main-fields,
+            .order-form-footer,
+            .category-table thead
+        ) {
+        background: #202020;
+        border-color: var(--line-neutral);
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .category-table tbody tr:hover {
+        background: #272727;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .category-table td {
+        border-color: #363636;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .workspace-editor > summary {
+        color: #eee;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .workspace-editor > summary:hover {
+        background: #2a2a2a;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .workspace-editor > .editor-guidance,
+    html[data-theme='dark'] body.app-appearance .content-wrap .workspace-editor .category-card-header p {
+        color: #bfbfbf;
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(.workspace-search > span, .workspace-filter > span, .field-hint, .workspace-periods > span) {
+        color: #bfbfbf;
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(.category-form, .order-form, .report-filter-card, .workspace-filter)
+        :is(input:not([type='checkbox']):not([type='radio']), select, textarea),
+    html[data-theme='dark'] body.app-appearance .content-wrap :is(.catalog-search, .catalog-filter) {
+        background: #141414;
+        color: #eee;
+        border-color: #505050;
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(.category-form, .order-form, .report-filter-card)
+        :is(input, select, textarea):focus,
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(.catalog-filter:focus, .catalog-search:focus-within) {
+        border-color: #bdbdbd;
+        box-shadow: 0 0 0 3px #ffffff10;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap :is(input, textarea)::placeholder {
+        color: #a1a1a1;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap :is(input, select, textarea).is-invalid {
+        border-color: #e17163;
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(.order-line, .product-photo-editor, .product-picker, .category-switch) {
+        background: #222;
+        border-color: #444;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .product-picker-card {
+        background: #2a2a2a;
+        border-color: #515151;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .product-picker-card:hover {
+        background: #393939;
+        border-color: #909090;
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(.product-photo-preview, .product-photo-empty, .picker-placeholder) {
+        background: #282828;
+        border-color: #555;
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(
+            .category-save-button,
+            .category-filter-button,
+            .category-clear-button,
+            .category-secondary-button,
+            .report-action-button,
+            .service-view-button,
+            .order-add-line,
+            .workspace-primary-link
+        ) {
+        background: #3e3e3e;
+        border-color: #707070;
+        color: #fff;
+        box-shadow: 0 4px 12px #0002;
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(
+            .category-save-button,
+            .category-filter-button,
+            .category-clear-button,
+            .category-secondary-button,
+            .report-action-button,
+            .service-view-button,
+            .order-add-line,
+            .workspace-primary-link
+        ):hover {
+        background: #505050;
+        border-color: #909090;
+        color: #fff;
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(.category-icon-button:not(.is-danger), .workspace-periods a, .floor-tab) {
+        background: #292929;
+        border-color: #555;
+        color: #ddd;
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .content-wrap
+        :is(.floor-tab.active, .category-pagination .active > .page-link) {
+        background: #444;
+        color: #fff;
+        border-color: #999;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .floor-tab.active span {
+        background: #606060;
+        color: #fff;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .workspace-step > span {
+        background: #393939;
+        color: #eee;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .workspace-editor > summary:focus-visible {
+        outline-color: #ccc;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .dashboard-hub .dashboard-heading {
+        background: #1b1b1b;
+        border-color: #3b3b3b;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .dashboard-hub .dashboard-heading p {
+        color: #ccc !important;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .role-actions .role-action {
+        background: #222;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .role-actions .role-action:hover {
+        background: #303030;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .kitchen-board .kitchen-column {
+        background: #1c1c1c;
+    }
+
+    html[data-theme='dark'] body.app-appearance .content-wrap .kitchen-board .kitchen-ticket {
+        background: #282828;
+        border-color: #515151;
+    }
+
+    html[data-theme='dark'] body.app-appearance .service-alerts-panel {
+        background: #222;
+        border-color: #555;
+        color: #eee;
+    }
+
+    html[data-theme='dark'] body.app-appearance .service-alerts-toggle {
+        background: #292929;
+        border-color: #555;
+    }
+
+    /* ACENTOS NATURALES — colores definidos, sin transparencias ni neón. */
+    html[data-theme] body.app-appearance .app-shell {
+        background: var(--canvas-neutral);
+        --natural-green: #8dbd9f;
+        --natural-red: #ed9983;
+        --natural-gold: #e1bb6a;
+        --natural-blue: #8ebbd8;
+        --natural-teal: #83bfad;
+        --solid-green: #28634e;
+        --solid-red: #a34436;
+        --solid-gold: #875f1e;
+        --solid-blue: #315e77;
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell {
+        --solid-green: #245745;
+        --solid-red: #8e4135;
+        --solid-gold: #77551f;
+        --solid-blue: #2c5067;
+    }
+
+    /* Se conserva el movimiento de los iconos, pero no los halos de neón. */
+    html[data-theme] body.app-appearance .app-shell .app-icon {
+        filter: none !important;
+        text-shadow: none;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .sidebar .nav-link .app-icon {
+        color: var(--natural-teal);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .sidebar .nav-link .app-icon[data-icon='pedidos'] {
+        color: var(--natural-red);
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .sidebar
+        .nav-link
+        .app-icon:is([data-icon='cocina'], [data-icon='reloj'], [data-icon='menu']) {
+        color: var(--natural-gold);
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .sidebar
+        .nav-link
+        .app-icon:is([data-icon='categorias'], [data-icon='usuarios'], [data-icon='clientes']) {
+        color: var(--natural-blue);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .sidebar .nav-link .app-icon[data-icon='reportes'] {
+        color: var(--natural-green);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .summary-red {
+        --card-accent: var(--solid-red);
+        background: var(--card-accent);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .summary-green {
+        --card-accent: var(--solid-green);
+        background: var(--card-accent);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .summary-navy {
+        --card-accent: var(--solid-blue);
+        background: var(--card-accent);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .summary-gold {
+        --card-accent: var(--solid-gold);
+        background: var(--card-accent);
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.mini-green, .menu-stat-green, .report-stat-green) {
+        --card-accent: var(--solid-green);
+        --card-neon: var(--natural-green);
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.mini-red, .menu-stat-red, .report-stat-red) {
+        --card-accent: var(--solid-red);
+        --card-neon: var(--natural-red);
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.mini-gold, .menu-stat-gold, .report-stat-gold) {
+        --card-accent: var(--solid-gold);
+        --card-neon: var(--natural-gold);
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.mini-navy, .menu-stat-teal, .report-stat-teal, .report-stat-navy) {
+        --card-accent: var(--solid-blue);
+        --card-neon: var(--natural-blue);
+    }
+
+    /* Indicadores de ambos temas: el color es un fondo real, no una capa translúcida. */
+    html[data-theme] body.app-appearance .app-shell .content-wrap :is(.menu-stat, .report-stat) {
+        color: #fff;
+        background: var(--card-accent, var(--solid-blue));
+        border-color: var(--card-accent, var(--solid-blue));
+        border-left-color: var(--card-accent, var(--solid-blue)) !important;
+        opacity: 1;
+        box-shadow: none;
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.menu-stat, .report-stat)
+        :is(.app-icon, strong, small, p, span) {
+        color: #fff !important;
+        opacity: 1;
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.summary-icon, .menu-stat-icon, .report-stat-icon) {
+        color: #fff !important;
+        background: color-mix(in srgb, var(--card-accent, var(--table-color, var(--solid-blue))) 82%, black);
+        border-color: transparent;
+        box-shadow: none;
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell .content-wrap .category-header-icon {
+        background: #283b47;
+        border-color: #506778;
+        box-shadow: none;
+    }
+
+    /* ESTADOS — color y texto, siempre juntos para identificar cada situación. */
+    html[data-theme] body.app-appearance .app-shell .content-wrap .restaurant-table {
+        --table-color: var(--solid-blue);
+        --table-accent: #fff;
+        color: #fff;
+        background: var(--table-color);
+        border-color: var(--table-color);
+        box-shadow: none;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .restaurant-table.is-disponible {
+        --table-color: var(--solid-green);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .restaurant-table.is-ocupada {
+        --table-color: var(--solid-red);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .restaurant-table.is-reservada {
+        --table-color: var(--solid-gold);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .restaurant-table > :is(strong, small, p) {
+        color: #fff !important;
+        opacity: 1;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .restaurant-table .restaurant-table-icon {
+        color: #fff;
+        background: color-mix(in srgb, var(--card-accent, var(--table-color, var(--solid-blue))) 82%, black);
+        border-color: transparent;
+        box-shadow: none;
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        .restaurant-table
+        .restaurant-table-icon
+        .app-icon {
+        color: inherit !important;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .restaurant-table .category-status {
+        color: var(--table-color);
+        background: #fff;
+        border-color: #fff;
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .app-shell
+        :is(.category-status.is-active, .online-badge, .kitchen-location) {
+        color: #bbcfb8;
+        background: #26372e;
+        border-color: #496052;
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell .category-status.is-busy {
+        color: #e4b6a8;
+        background: #3d2b25;
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell :is(.eyebrow, .role-action.is-catalog .app-icon) {
+        color: var(--natural-gold);
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .app-shell
+        :is(.role-action.is-service .app-icon, .hamburger-button .app-icon) {
+        color: var(--natural-teal);
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell .role-action.is-reports .app-icon {
+        color: var(--natural-blue);
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell .content-wrap .app-icon[data-icon='alerta'] {
+        color: #df9a87;
+    }
+
+    /* COCINA — se mantiene su distribución y cada etapa conserva su identidad. */
+    html[data-theme] body.app-appearance .app-shell .content-wrap:has(.kitchen-board) .menu-stat-red,
+    html[data-theme] body.app-appearance .app-shell .kitchen-board .kitchen-column.is-en_preparacion {
+        --card-accent: var(--solid-blue);
+        --card-neon: var(--natural-blue);
+        --column-accent: var(--solid-blue);
+        --column-neon: var(--natural-blue);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .kitchen-board .kitchen-column.is-pendiente {
+        --column-accent: var(--solid-gold);
+        --column-neon: var(--natural-gold);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .kitchen-board .kitchen-column.is-lista {
+        --column-accent: var(--solid-green);
+        --column-neon: var(--natural-green);
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell .kitchen-board .kitchen-column {
+        background: #141414;
+        border-color: #404040;
+        border-top-color: var(--column-neon);
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell .kitchen-board .kitchen-column-header {
+        background: var(--column-accent);
+        border-bottom-color: var(--column-accent);
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell .kitchen-board .kitchen-ticket {
+        background: #1e1e1e;
+        border-color: #434343;
+    }
+
+    html[data-theme='dark'] body.app-appearance .app-shell .dashboard-hub .dashboard-heading .eyebrow {
+        color: var(--natural-gold);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .role-actions .role-action {
+        --action-tone: var(--natural-teal);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .role-actions .is-catalog {
+        --action-tone: var(--natural-gold);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .role-actions .is-reports {
+        --action-tone: var(--natural-blue);
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .app-shell
+        .dashboard-hub
+        .kitchen-row:nth-child(n)
+        .kitchen-icon {
+        color: #fff;
+        background: var(--solid-gold);
+        border-color: var(--solid-gold);
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .app-shell
+        .dashboard-hub
+        .kitchen-row:nth-child(2)
+        .kitchen-icon {
+        color: #fff;
+        background: var(--solid-blue);
+        border-color: var(--solid-blue);
+    }
+
+    html[data-theme='dark']
+        body.app-appearance
+        .app-shell
+        .dashboard-hub
+        .kitchen-row:nth-child(3)
+        .kitchen-icon {
+        color: #fff;
+        background: var(--solid-green);
+        border-color: var(--solid-green);
+    }
+
+    /* GRÁFICOS — colores legibles y consistentes con las tarjetas. */
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .dashboard-hub
+        .weekly-day:nth-child(n)
+        .weekly-bar-track
+        > span {
+        background: var(--solid-green);
+        box-shadow: none;
+    }
+    html[data-theme] body.app-appearance .app-shell :is(.weekly-bar-track > span, .report-bar) {
+        background: var(--solid-gold);
+        box-shadow: none;
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        :is(
+            .weekly-day:nth-child(3n + 2) .weekly-bar-track > span,
+            .report-bar-column:nth-child(3n + 2) .report-bar
+        ) {
+        background: var(--solid-green);
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        :is(
+            .weekly-day:nth-child(3n) .weekly-bar-track > span,
+            .report-bar-column:nth-child(3n) .report-bar
+        ) {
+        background: var(--solid-blue);
+    }
+
+    html[data-theme='dark'] body.app-appearance .service-alerts-list a:hover {
+        background: #333;
+    }
+
+    /* MODO CLARO — superficies cálidas, encabezados pizarra y acentos moderados. */
+    html[data-theme='light'] body.app-appearance,
+    html[data-theme='light'] body.app-appearance.dashboard-page {
+        --canvas-neutral: #f6f3ed;
+        --panel-neutral: #ffffff;
+        --raised-neutral: #eceee9;
+        --line-neutral: #d8d7cf;
+        --text-neutral: #253238;
+        --muted-neutral: #59665f;
+        --dash-bg: var(--canvas-neutral);
+        --dash-surface: var(--panel-neutral);
+        --dash-raised: var(--raised-neutral);
+        --dash-line: var(--line-neutral);
+        --dash-text: var(--text-neutral);
+        --dash-muted: var(--muted-neutral);
+        --dash-accent: #526958;
+        --surface-raised: var(--raised-neutral);
+        --surface-border: var(--line-neutral);
+        background: var(--canvas-neutral);
+        color: var(--text-neutral);
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell :is(.app-main, .content-wrap) {
+        background: var(--canvas-neutral);
+        color: var(--text-neutral);
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap {
+        --natural-green: #56654e;
+        --natural-red: #815c4f;
+        --natural-gold: #76674c;
+        --natural-blue: #506675;
+        --natural-teal: #526958;
+        --workspace-focus: #526958;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .topbar {
+        background: #fafaf7;
+        border-color: var(--line-neutral);
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        :is(.hamburger-button, .theme-picker, .service-alerts-toggle) {
+        background: #f0efe9;
+        border-color: #bfc8bf;
+        color: #4f6559;
+        box-shadow: none;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .theme-choice {
+        background: transparent;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .theme-choice[aria-pressed='true'] {
+        background: #d9dfd5;
+        border-color: #9ba897;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .theme-choice:hover {
+        background: #e0e5dc;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .theme-choice[data-theme-choice='light'] {
+        color: #b39f73;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .theme-choice[data-theme-choice='dark'] {
+        color: #9eafb8;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .theme-choice[data-theme-choice='light'] {
+        color: #746344;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .theme-choice[data-theme-choice='dark'] {
+        color: #506675;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .theme-choice .app-icon {
+        color: inherit;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .hamburger-lines,
+    html[data-theme='light'] body.app-appearance .app-shell .hamburger-lines::before,
+    html[data-theme='light'] body.app-appearance .app-shell .hamburger-lines::after {
+        background: #4f6559;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .user-avatar {
+        background: #485c54;
+        color: #fff;
+        border-color: #7a8a7c;
+        box-shadow: none;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(
+            .workspace-editor,
+            .category-form-card,
+            .category-list-card,
+            .order-form-card,
+            .service-detail-card,
+            .menu-catalog,
+            .report-panel,
+            .report-filter-card,
+            .dashboard-panel,
+            .product-image-dialog
+        ) {
+        background: var(--panel-neutral);
+        border-color: var(--line-neutral);
+        box-shadow: 0 3px 12px #28343a07;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(
+            .category-list-header,
+            .category-card-header,
+            .catalog-header,
+            .report-panel-header,
+            .service-detail-card > header
+        ) {
+        background: #344c55;
+        border-color: #53626b;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(
+            .category-list-header,
+            .category-card-header,
+            .catalog-header,
+            .report-panel-header,
+            .service-detail-card > header
+        )
+        :is(h3, p, strong, small, .app-icon) {
+        color: #f5f5ef;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(
+            .category-toolbar,
+            .product-toolbar,
+            .user-toolbar,
+            .floor-tabs-header,
+            .order-main-fields,
+            .order-form-footer,
+            .category-table thead
+        ) {
+        background: #f0efe9;
+        border-color: var(--line-neutral);
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .category-table tbody tr:nth-child(even) {
+        background: #f8f9f5;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .category-table tbody tr:hover {
+        background: #eef1ea;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .category-table td {
+        border-color: #dce0d8;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap .workspace-editor > summary {
+        color: var(--text-neutral);
+        background: #f0efe9;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .workspace-editor > summary:hover {
+        background: #e2e7dd;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        .workspace-editor
+        .category-card-header {
+        background: transparent;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(
+            .editor-guidance,
+            .workspace-editor .category-card-header p,
+            .field-hint,
+            .workspace-filter > span,
+            .workspace-search > span
+        ) {
+        color: var(--muted-neutral);
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.category-form, .order-form, .report-filter-card, .workspace-filter)
+        :is(input:not([type='checkbox']):not([type='radio']), select, textarea),
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.catalog-search, .catalog-filter) {
+        color: var(--text-neutral);
+        background: #fff;
+        border-color: #adb9b1;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap :is(input, textarea)::placeholder {
+        color: #68736d;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap :is(input, select, textarea):focus,
+    html[data-theme='light'] body.app-appearance .app-shell .catalog-search:focus-within {
+        border-color: #647c68;
+        box-shadow: 0 0 0 3px #647c6818;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.order-line, .product-photo-editor, .product-picker, .category-switch, .product-picker-card) {
+        background: #f3f5ef;
+        border-color: #c6d0c3;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.product-photo-preview, .product-photo-empty, .picker-placeholder, .catalog-empty-icon) {
+        background: #526572;
+        color: #fff;
+        border-color: #7c8d96;
+        box-shadow: none;
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.summary-card, .mini-card, .menu-stat, .report-stat)::before,
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.summary-card, .mini-card, .menu-stat, .report-stat)::after {
+        display: none;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .table-stat-filter[aria-current='true'] {
+        outline: 2px solid var(--card-neon, #9eafb8);
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+
+    /* BIENVENIDA Y ACCESOS — menos ruido visual y títulos claramente diferenciados. */
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap .dashboard-hub .dashboard-heading {
+        background: #fff;
+        border-color: #cdd2cb;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        .dashboard-hub
+        .dashboard-heading
+        :is(h2, .eyebrow) {
+        color: var(--text-neutral) !important;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        .dashboard-hub
+        .dashboard-heading
+        p {
+        color: var(--muted-neutral) !important;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap .dashboard-hub .date-chip {
+        color: #445548;
+        background: #f7f8f4;
+        border-color: #c4cdbf;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap .role-action {
+        background: #fff;
+        border-color: #d4d9d0;
+        border-left-color: var(--action-tone);
+        box-shadow: none;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap .role-action:hover {
+        background: #f2f4ed;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap .dashboard-hub .panel-header {
+        background: transparent;
+        border-color: var(--line-neutral);
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        .dashboard-hub
+        .panel-header
+        :is(strong, .app-icon) {
+        color: #435a4d !important;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        .dashboard-hub
+        .kitchen-row:nth-child(n)
+        .kitchen-icon {
+        background: var(--solid-gold);
+        color: #fff;
+        border-color: var(--solid-gold);
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        .dashboard-hub
+        .kitchen-row:nth-child(2)
+        .kitchen-icon {
+        background: var(--solid-blue);
+        color: #fff;
+        border-color: var(--solid-blue);
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        .dashboard-hub
+        .kitchen-row:nth-child(3)
+        .kitchen-icon {
+        background: var(--solid-green);
+        color: #fff;
+        border-color: var(--solid-green);
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        .dashboard-hub
+        .kitchen-row
+        .app-icon {
+        color: inherit !important;
+    }
+
+    /* MESAS Y COCINA — la misma estructura, con estados legibles y tonos coordinados. */
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap .kitchen-board .kitchen-column {
+        background: #f0efe9;
+        border-color: #c2c8bd;
+        border-top-color: var(--column-accent);
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        .kitchen-board
+        .kitchen-column-header {
+        background: var(--column-accent);
+        border-color: var(--column-accent);
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap .kitchen-board .kitchen-ticket {
+        background: #fff;
+        border-color: #c6cdc3;
+        box-shadow: none;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.kitchen-location, .kitchen-products li b) {
+        color: #465345;
+        background: #e8ede3;
+    }
+
+    /* ESTADOS Y CONTROLES PEQUEÑOS — color semántico, sin fluorescencia. */
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .category-switch
+        input:checked
+        + .category-switch-control {
+        background: var(--solid-green);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .product-photo-editor input::file-selector-button {
+        color: #fff;
+        background: var(--solid-green);
+        border-color: #568b70;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .online-dot,
+    html[data-theme] body.app-appearance .app-shell .category-status.is-active::before {
+        background: #7c936e;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell :is(.online-badge, .category-status.is-active) {
+        color: #40533a;
+        background: #e5ecdf;
+        border-color: #becbb6;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .category-status.is-busy {
+        color: #754e40;
+        background: #eee4dc;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .category-status.is-inactive {
+        color: #645a45;
+        background: #ebe7dd;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap .restaurant-table .category-status {
+        color: var(--table-color);
+        background: #fff;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.floor-tab, .workspace-periods a) {
+        color: #435047;
+        background: #f8f9f5;
+        border-color: #b7c3b3;
+    }
+
+    html[data-theme='light']
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.floor-tab.active, .category-pagination .active > .page-link) {
+        color: #fff;
+        background: var(--solid-green);
+        border-color: var(--solid-green);
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap .floor-tab span {
+        color: inherit;
+        background: #64745b18;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .content-wrap .floor-tab.active span {
+        color: #fff;
+        background: #ffffff18;
+    }
+
+    html[data-theme='light'] body.app-appearance .app-shell .service-alerts {
+        --alerts-surface: #fafbf7;
+        --alerts-text: #28343a;
+        --alerts-muted: #59665f;
+        --alerts-border: #cdd2cb;
+        --alerts-accent: #526958;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .service-alerts-count {
+        background: var(--solid-red);
+    }
+
+    html[data-theme] body.app-appearance .app-shell .chart-mode button[aria-pressed='true'] {
+        color: #fff;
+        background: var(--solid-green);
+        border-color: #568b70;
+    }
+
+    /* Indicadores operativos secundarios y portada del panel. */
+    html[data-theme] body.app-appearance .app-shell .dashboard-hub .mini-card {
+        color: var(--text-neutral);
+        background: var(--panel-neutral);
+        border: 1px solid var(--line-neutral);
+        border-inline-start: 4px solid var(--card-accent) !important;
+        border-radius: 14px;
+        box-shadow: none;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .dashboard-hub .mini-card :is(small, p, strong, span) {
+        color: var(--text-neutral) !important;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .dashboard-hub .mini-card .app-icon {
+        color: var(--card-neon) !important;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .dashboard-hub .mini-card .menu-alert-icon {
+        color: var(--natural-red) !important;
+    }
+
+    html[data-theme] body.app-appearance .dashboard-hub .dashboard-heading {
+        border-radius: 15px;
+        padding: clamp(1.2rem, 2.7vw, 2.2rem);
+        align-items: center !important;
+    }
+
+    @media (min-width: 768px) {
+        html[data-theme] body.dashboard-page .dashboard-hub .dashboard-heading:has(> :only-child) {
+            padding-inline-end: 36%;
+        }
+
+        html[data-theme] body.dashboard-page .dashboard-hub .dashboard-heading:has(> :only-child)::after {
+            content: '';
+            display: block;
+            position: absolute;
+            inset: 0 0 0 auto;
+            width: 34%;
+            height: 100%;
+            pointer-events: none;
+            background: var(--dashboard-cover) center 58% / cover no-repeat;
+            mask-image: linear-gradient(to right, transparent, black 35%);
+            border: 0;
+            border-radius: 0;
+            opacity: 1;
+        }
+    }
+
+    /* Acciones y atajos que comparten todos los apartados. */
+    .app-appearance .module-intro, .report-pager {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .app-appearance .module-intro h2 {
+        margin: .3rem 0;
+        font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+        line-height: 1.15;
+        letter-spacing: -.035em;
+    }
+
+    .app-appearance .module-intro > div {
+        flex: 1 1 20rem;
+    }
+
+    .app-appearance :is(.module-intro, .kitchen-heading, .report-heading) {
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--line-neutral);
+    }
+
+    html[data-theme] .app-appearance .content-wrap .workspace-periods a[aria-current='true'] {
+        background: var(--solid-blue);
+        color: white;
+        border-color: var(--solid-blue);
+        font-weight: 700;
+    }
+
+    .report-pager {
+        padding: .9rem 1.2rem;
+        border-top: 1px solid var(--line-neutral);
+        color: var(--muted-neutral);
+        font-size: .875rem;
+    }
+
+    .report-pager > div {
+        display: flex;
+        gap: .5rem;
+    }
+
+    .app-appearance :is(#registro, #detalle-pedidos, .kitchen-column) {
+        scroll-margin-top: 6.5rem;
+    }
+
+    .app-appearance .skip-to-content {
+        position: fixed;
+        inset: .5rem auto auto .5rem;
+        z-index: 1100;
+        transform: translateY(-160%);
+        padding: .7rem 1rem;
+        color: var(--text-neutral);
+        background: var(--panel-neutral);
+        border: 2px solid currentColor;
+        border-radius: .5rem;
+    }
+
+    .app-appearance .skip-to-content:focus {
+        transform: none;
+    }
+
+    html[data-theme] .app-appearance .content-wrap a.menu-stat {
+        text-decoration: none;
+    }
+
+    html[data-theme] .app-appearance .content-wrap :is(a.menu-stat, .role-action, .dashboard-card-link):focus-visible,
+    .kitchen-column:target {
+        outline: 3px solid var(--workspace-focus);
+        outline-offset: 3px;
+    }
+}

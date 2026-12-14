@@ -1,0 +1,284 @@
+/* JERARQUÍA DE BOTONES — acciones principales, secundarias, peligro y accesibilidad. */
+
+/* Action hierarchy only. Navigation, cards, segmented controls and icon motion keep their palettes. */
+
+@media screen {
+    html[data-theme] body:is(.app-appearance, .login-page) {
+        --action-primary: #0f766e;
+        --action-primary-hover: #115e59;
+        --action-primary-active: #134e4a;
+        --action-primary-border: #38b2a3;
+        --action-secondary: #272727;
+        --action-secondary-hover: #363636;
+        --action-secondary-active: #414141;
+        --action-secondary-text: #ededed;
+        --action-secondary-border: #737373;
+        --action-danger: #382125;
+        --action-danger-hover: #4c242b;
+        --action-danger-active: #602b34;
+        --action-danger-text: #fda4af;
+        --action-danger-border: #c56b75;
+        --action-focus: #a7ceb9;
+        --action-disabled: #242424;
+        --action-disabled-text: #a8a8a8;
+        --action-disabled-border: #666;
+    }
+
+    /* Identidad compartida: verde bosque sólido para la acción principal. */
+    html[data-theme] body.app-appearance {
+        --action-primary: #26634d;
+        --action-primary-hover: #2c7554;
+        --action-primary-active: #1a4d36;
+        --action-primary-border: #568b70;
+    }
+
+    /* Modo oscuro: acciones serenas, sin resplandor ni colores fluorescentes. */
+    html[data-theme='dark'] body.app-appearance {
+        --action-danger: #a34232;
+        --action-danger-hover: #8b372a;
+        --action-danger-active: #722d22;
+        --action-danger-text: #fff;
+        --action-danger-border: #bc776a;
+        --action-focus: #bccdbf;
+    }
+
+    html[data-theme='light'] body.app-appearance {
+        --action-primary-border: #26634d;
+
+        /* Las acciones auxiliares tienen menor peso visual que Guardar o Crear. */
+        --action-secondary: #f2f0e9;
+        --action-secondary-hover: #e7e5dc;
+        --action-secondary-active: #dad8cf;
+        --action-secondary-text: #35433e;
+        --action-secondary-border: #929b91;
+        --action-danger: #a34232;
+        --action-danger-hover: #8b372a;
+        --action-danger-active: #722d22;
+        --action-danger-text: #fff;
+        --action-danger-border: #a34232;
+        --action-focus: #526958;
+        --action-disabled: #454b50;
+        --action-disabled-text: #d5d9dc;
+        --action-disabled-border: #7e878f;
+    }
+
+    /* These classes describe actual actions; data-primary-action belongs to icon motion. */
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(
+            .category-save-button,
+            .workspace-primary-link,
+            .order-state-button.is-primary,
+            .kitchen-next-button,
+            .btn-dark
+        ),
+    html[data-theme] body.login-page .login-submit {
+        --button-background: var(--action-primary);
+        --button-hover: var(--action-primary-hover);
+        --button-active: var(--action-primary-active);
+        --button-text: #fff;
+        --button-border: var(--action-primary-border);
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(
+            .category-secondary-button,
+            .category-clear-button,
+            .category-filter-button,
+            .category-icon-button:not(.is-danger),
+            .service-view-button,
+            .report-action-button,
+            .order-add-line,
+            .dashboard-refresh,
+            .btn-outline-secondary
+        ) {
+        --button-background: var(--action-secondary);
+        --button-hover: var(--action-secondary-hover);
+        --button-active: var(--action-secondary-active);
+        --button-text: var(--action-secondary-text);
+        --button-border: var(--action-secondary-border);
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.category-icon-button.is-danger, .order-state-button.is-danger, .kitchen-cancel-button) {
+        --button-background: var(--action-danger);
+        --button-hover: var(--action-danger-hover);
+        --button-active: var(--action-danger-active);
+        --button-text: var(--action-danger-text);
+        --button-border: var(--action-danger-border);
+    }
+
+    /* Eliminar conserva su contorno incluso sobre una mesa de color terracota. */
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        .restaurant-table
+        .category-icon-button.is-danger {
+        --button-background: #712f25;
+        --button-hover: #5e271f;
+        --button-active: #4b1f19;
+        --button-border: #d49a8f;
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(
+            .category-save-button,
+            .workspace-primary-link,
+            .order-state-button.is-primary,
+            .kitchen-next-button,
+            .btn-dark,
+            .category-secondary-button,
+            .category-clear-button,
+            .category-filter-button,
+            .category-icon-button,
+            .service-view-button,
+            .report-action-button,
+            .order-add-line,
+            .dashboard-refresh,
+            .btn-outline-secondary,
+            .order-state-button.is-danger,
+            .kitchen-cancel-button
+        ),
+    html[data-theme] body.login-page .login-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0.65rem 0.95rem;
+        border: 1px solid var(--button-border);
+        border-radius: 9px;
+        background: var(--button-background);
+        color: var(--button-text);
+        box-shadow: none;
+        font-size: 0.8rem;
+        font-weight: 650;
+        line-height: 1.4;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+            background-color 0.16s ease,
+            border-color 0.16s ease,
+            box-shadow 0.16s ease;
+
+        &:hover:not(:disabled):not([aria-disabled='true']) {
+            background: var(--button-hover);
+            color: var(--button-text);
+            border-color: var(--button-border);
+        }
+
+        &:active:not(:disabled):not([aria-disabled='true']) {
+            background: var(--button-active);
+            color: var(--button-text);
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--action-focus);
+            outline-offset: 3px;
+        }
+
+        &:is(:disabled, [aria-disabled='true']) {
+            background: var(--action-disabled);
+            color: var(--action-disabled-text);
+            border-color: var(--action-disabled-border);
+            border-style: dashed;
+            opacity: 1;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+    }
+
+    html[data-theme] body.login-page .login-submit {
+        min-height: 56px;
+        font-size: 1rem;
+    }
+
+    html[data-theme]
+        body.app-appearance
+        .app-shell
+        .content-wrap
+        :is(.category-icon-button, .kitchen-cancel-button) {
+        padding: 0.6rem;
+        height: auto;
+        width: auto;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .kitchen-cancel-button {
+        width: 44px;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap
+        :is(.category-secondary-button, .category-icon-button, .category-filter-button, .service-view-button,
+            .order-add-line, .dashboard-refresh, .report-action-button, .workspace-primary-link) .app-icon {
+        color: inherit !important;
+    }
+
+    /* Keep all compact controls operable by touch without recoloring their selected state. */
+
+    html[data-theme]
+        body.app-appearance
+        :is(
+            button:not(.sidebar-backdrop),
+            .floor-tab,
+            .workspace-periods a,
+            .category-pagination .page-link,
+            .service-alerts-toggle
+        ) {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    html[data-theme]
+        body.app-appearance
+        :is(
+            button:not(.sidebar-backdrop),
+            .floor-tab,
+            .workspace-periods a,
+            .category-pagination a.page-link,
+            .service-alerts-toggle
+        ):focus-visible {
+        outline: 3px solid var(--action-focus);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html[data-theme]
+            body.app-appearance
+            .app-shell
+            .content-wrap
+            :is(
+                .category-save-button,
+                .workspace-primary-link,
+                .order-state-button,
+                .kitchen-next-button,
+                .kitchen-cancel-button,
+                .btn-dark,
+                .category-secondary-button,
+                .category-clear-button,
+                .category-filter-button,
+                .category-icon-button,
+                .service-view-button,
+                .report-action-button,
+                .order-add-line,
+                .dashboard-refresh,
+                .btn-outline-secondary
+            ),
+        html[data-theme] body.login-page .login-submit {
+            transition: none;
+        }
+    }
+}

@@ -1,0 +1,772 @@
+/* TEMAS CLARO Y OSCURO — colores por apariencia y contrastes compartidos. */
+
+/* Dark keeps its existing palette; light uses saturated accents on bright surfaces. */
+
+@media screen {
+    html[data-theme='dark'] {
+        color-scheme: dark;
+    }
+
+    html[data-theme='light'] {
+        color-scheme: only light;
+    }
+
+    .theme-picker {
+        display: flex;
+        gap: 3px;
+        padding: 4px;
+        border: 1px solid #384442;
+        border-radius: 14px;
+        background: #121a1c;
+        flex-shrink: 0;
+    }
+
+    .theme-choice {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        padding: 0;
+    }
+
+    .theme-choice[data-theme-choice='light'] {
+        color: #ffd45c;
+    }
+
+    .theme-choice[data-theme-choice='dark'] {
+        color: #b9adff;
+    }
+
+    .theme-choice[aria-pressed='true'] {
+        background: #29383b;
+        border-color: #6b8d87;
+        box-shadow: inset 0 1px 0 #ffffff14;
+    }
+
+    .theme-choice:hover {
+        background: #253332;
+    }
+
+    .theme-choice:focus-visible {
+        outline: 2px solid #82e8d5;
+        outline-offset: 3px;
+    }
+
+    .theme-choice .app-icon {
+        filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 25%, transparent));
+    }
+
+    html[data-theme='light'] {
+        --surface-raised: #fff;
+        --surface-border: #dbe3e5;
+        --muted: #596b75;
+        --line: #dfe7e8;
+        --icon-teal: #008f8a;
+        --icon-green: #07894f;
+        --icon-red: #de235c;
+        --icon-gold: #b87900;
+        --icon-neutral: #596d80;
+    }
+
+    html[data-theme='light'] :is(body, .app-shell, .app-main, .content-wrap) {
+        background: #fff;
+        color: #21343e;
+    }
+
+    html[data-theme='light'] .topbar {
+        background: #fffffffa;
+        border-color: #dce5e5;
+    }
+
+    html[data-theme='light'] .sidebar {
+        background: linear-gradient(180deg, #f0fbf8, #f6f5ff);
+        border-color: #d2e5df;
+        box-shadow: 6px 0 26px #1c4b3210;
+    }
+
+    /* Keep the original white wordmark on its dark brand plaque. */
+
+    html[data-theme='light'] .sidebar-brand {
+        background: #0c1416;
+    }
+
+    html[data-theme='light'] .sidebar-nav {
+        scrollbar-color: #becdca #f7faf9;
+    }
+
+    html[data-theme='light'] .sidebar .nav-link {
+        color: #354a51;
+    }
+
+    html[data-theme='light'] .sidebar .nav-link.active {
+        background: #fff0d8;
+        color: #633d17;
+        border-color: #e4c799;
+        box-shadow: inset 3px 0 0 #dca45b;
+    }
+
+    html[data-theme='light'] .sidebar .nav-link:not(.active):hover {
+        background: #e9f1ef;
+        border-color: #ceded9;
+    }
+
+    html[data-theme='light'] .sidebar .nav-link .app-icon {
+        background: transparent;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-sizing: border-box;
+    }
+
+    html[data-theme='light'] .sidebar .nav-link .app-icon[data-icon='pedidos'] {
+        color: #de235c;
+    }
+
+    html[data-theme='light'] .sidebar .nav-link .app-icon[data-icon='cocina'] {
+        color: #d66b12;
+    }
+
+    html[data-theme='light'] .sidebar .nav-link .app-icon:is([data-icon='menu'], [data-icon='reloj']) {
+        color: #b87900;
+    }
+
+    html[data-theme='light']
+        .sidebar
+        .nav-link
+        .app-icon:is([data-icon='categorias'], [data-icon='usuarios']) {
+        color: #8052df;
+    }
+
+    html[data-theme='light'] .sidebar .nav-link .app-icon[data-icon='clientes'] {
+        color: #1675d1;
+    }
+
+    html[data-theme='light'] .sidebar .nav-link .app-icon[data-icon='reportes'] {
+        color: #07894f;
+    }
+
+    html[data-theme='light'] :is(.nav-section, .topbar-subtitle, .user-role) {
+        color: #61757e;
+    }
+
+    html[data-theme='light'] .hamburger-button {
+        background: #e0f6f0;
+        border-color: #b6e1d6;
+    }
+
+    html[data-theme='light'] .logout-button {
+        color: #38545c;
+        background: #edf3f1;
+        border-color: #cadad5;
+    }
+
+    html[data-theme='light'] .online-badge {
+        color: #146344;
+        background: #dff4e9;
+        border-color: #abd9c0;
+    }
+
+    html[data-theme='light'] .dashboard-heading {
+        background: linear-gradient(110deg, #d7f7ed, #f0edff 62%, #fff0d5);
+        border-color: #c3e8dc;
+    }
+
+    html[data-theme='light'] .eyebrow {
+        color: #8e591c;
+    }
+
+    html[data-theme='light'] .date-chip {
+        background: #fff;
+        color: #536774;
+        border-color: #d9e2e4;
+    }
+
+    html[data-theme='light']
+        :is(
+            .dashboard-panel,
+            .mini-card,
+            .category-form-card,
+            .category-list-card,
+            .menu-catalog,
+            .order-form-card,
+            .service-detail-card,
+            .report-panel,
+            .report-stat,
+            .report-filter-card,
+            .menu-stat,
+            .kitchen-column,
+            .kitchen-ticket,
+            .restaurant-table,
+            .product-image-dialog
+        ) {
+        background: #fff;
+        border-right-color: #dbe3e5;
+        border-bottom-color: #dbe3e5;
+        border-left-color: #dbe3e5;
+        box-shadow: 0 5px 20px #24443a0b;
+        color: #21343e;
+    }
+
+    html[data-theme='light']
+        :is(
+            .dashboard-panel,
+            .category-form-card,
+            .category-list-card,
+            .menu-catalog,
+            .order-form-card,
+            .service-detail-card,
+            .report-panel,
+            .report-filter-card,
+            .kitchen-ticket
+        ) {
+        border-top-color: #dbe3e5;
+    }
+
+    html[data-theme='light'] .mini-green {
+        border-left-color: var(--icon-green);
+    }
+
+    html[data-theme='light'] .mini-red {
+        border-left-color: var(--icon-red);
+    }
+
+    html[data-theme='light'] .mini-gold {
+        border-left-color: var(--icon-gold);
+    }
+
+    html[data-theme='light'] .mini-card > .app-icon {
+        background: transparent;
+        border-radius: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html[data-theme='light'] .mini-card strong {
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        width: fit-content;
+    }
+
+    html[data-theme='light'] .menu-stat-icon {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+
+    html[data-theme='light'] .menu-stat-red .menu-stat-icon {
+        color: var(--icon-red);
+    }
+
+    html[data-theme='light'] .menu-stat-green .menu-stat-icon {
+        color: var(--icon-green);
+    }
+
+    html[data-theme='light'] .menu-stat-gold .menu-stat-icon {
+        color: var(--icon-gold);
+    }
+
+    html[data-theme='light'] .menu-stat-teal .menu-stat-icon {
+        color: var(--icon-teal);
+    }
+
+    html[data-theme='light']
+        :is(
+            .category-card-header,
+            .category-list-header,
+            .catalog-header,
+            .floor-tabs-header,
+            .category-table thead,
+            .report-panel-header,
+            .kitchen-column-header,
+            .order-form-footer
+        ) {
+        background: #f5f8f7;
+    }
+
+    html[data-theme='light']
+        :is(
+            .panel-header,
+            .category-card-header,
+            .category-list-header,
+            .catalog-header,
+            .floor-tabs-header,
+            .category-toolbar,
+            .product-toolbar,
+            .user-toolbar,
+            .category-table td,
+            .kitchen-row,
+            .report-panel-header,
+            .kitchen-column-header,
+            .kitchen-ticket > header,
+            .kitchen-ticket > footer,
+            .order-form-footer,
+            .order-main-fields,
+            .service-detail-grid,
+            .service-detail-card > header,
+            .report-split,
+            .report-split > span,
+            .kitchen-report-grid > div,
+            .top-products-list li
+        ) {
+        border-color: #e0e8e7;
+    }
+
+    html[data-theme='light']
+        .content-wrap
+        :is(
+            h2,
+            h3,
+            h4,
+            .menu-stat strong,
+            .category-name-cell strong,
+            .category-table td,
+            .floor-title-row h3,
+            .restaurant-table > strong,
+            .order-lines-heading strong,
+            .order-line-total strong,
+            .kitchen-products strong,
+            .kitchen-ticket > header strong,
+            .service-detail-grid strong,
+            .service-timeline strong,
+            .report-stat strong,
+            .top-products-list li div strong,
+            .status-report-list strong,
+            .report-split strong,
+            .kitchen-report-grid strong,
+            .category-empty strong,
+            .catalog-empty strong,
+            .report-empty strong,
+            .kitchen-column-empty strong,
+            .weekly-day strong
+        ) {
+        color: #243c46;
+    }
+
+    html[data-theme='light']
+        .content-wrap
+        :is(
+            p,
+            .field-hint,
+            .mini-card span,
+            .mini-card small,
+            .menu-stat small,
+            .category-table th,
+            .category-name-cell small,
+            .restaurant-table > small,
+            .order-form label,
+            .category-form label:not(.category-switch),
+            .order-lines-heading small,
+            .order-line-total span,
+            .order-grand-total span,
+            .order-finished,
+            .order-product-preview,
+            .kitchen-ticket > header small,
+            .kitchen-customer,
+            .kitchen-responsible,
+            .service-detail-grid span,
+            .service-timeline small,
+            .report-filter-card label,
+            .report-period,
+            .report-stat small,
+            .report-stat p,
+            .report-bar-value,
+            .report-bar-column small,
+            .top-products-list li div small,
+            .report-split > span,
+            .kitchen-report-grid span,
+            .kitchen-report-grid small,
+            .user-date,
+            .category-empty,
+            .category-empty p,
+            .catalog-empty,
+            .catalog-empty p,
+            .kitchen-column-empty,
+            .report-empty,
+            .weekly-day,
+            .product-time
+        ) {
+        color: #586e78;
+    }
+
+    html[data-theme='light'] .content-wrap .text-secondary {
+        color: #586e78 !important;
+    }
+
+    html[data-theme='light'] :is(.kitchen-row small, .product-picker header small) {
+        color: #586e78;
+    }
+
+    html[data-theme='light'] .report-panel-header > strong {
+        color: #176a49;
+    }
+
+    html[data-theme='light']
+        .content-wrap
+        :is(input:not([type='checkbox']):not([type='radio']), select, textarea, .catalog-search) {
+        color-scheme: light;
+        color: #263f48;
+        background-color: #fff;
+        border-color: #b8ccca;
+    }
+
+    html[data-theme='light'] .content-wrap :is(input, textarea)::placeholder {
+        color: #72858b;
+    }
+
+    html[data-theme='light'] .catalog-search .app-icon {
+        color: #237d72;
+        filter: none;
+    }
+
+    html[data-theme='light'] :is(.order-line, .product-picker, .product-photo-editor, .category-switch) {
+        background: #f5f9f7;
+        border-color: #cbded7;
+    }
+
+    html[data-theme='light'] .product-photo-preview {
+        background: #ebf1ef;
+    }
+
+    html[data-theme='light'] .product-photo-preview > span {
+        color: #53746f;
+    }
+
+    html[data-theme='light'] .product-picker-card {
+        background: #fff;
+        border-color: #c5d7d0;
+        color: #213f3a;
+    }
+
+    html[data-theme='light'] .product-picker-card:hover {
+        background: #eef8f1;
+    }
+
+    html[data-theme='light']
+        :is(
+            .product-picker-card small,
+            .product-picker-card > b,
+            .picker-feedback,
+            .product-price,
+            .order-grand-total strong,
+            .report-order-total,
+            .top-products-list li > span
+        ) {
+        color: #176a49;
+    }
+
+    html[data-theme='light'] .product-category {
+        color: #6742a5;
+    }
+
+    html[data-theme='light'] :is(.category-switch strong, .category-switch small) {
+        color: #3e5e57;
+    }
+
+    html[data-theme='light']
+        :is(
+            .category-secondary-button,
+            .category-clear-button,
+            .report-action-button,
+            .category-order,
+            .floor-tab,
+            .catalog-count,
+            .kitchen-column-header > strong
+        ) {
+        background: #edf3f1;
+        color: #3a5855;
+        border-color: #c6d8d2;
+    }
+
+    html[data-theme='light'] .floor-tab.active {
+        color: #215f52;
+        background: #ddefe7;
+        border-color: #87b9a9;
+    }
+
+    html[data-theme='light'] .floor-tab span {
+        background: #cdded6;
+    }
+
+    html[data-theme='light'] .category-table tbody tr:hover {
+        background: #f3f9f6;
+    }
+
+    html[data-theme='light'] .weekly-bar-track {
+        background: #edf2f0;
+        border-color: #dfe8e3;
+    }
+
+    html[data-theme='light'] .report-chart {
+        border-color: #d4e1db;
+        background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 49px, #e1e9e5 50px);
+    }
+
+    html[data-theme='light'] .status-report-track {
+        background: #e3eae7;
+    }
+
+    html[data-theme='light'] .category-pagination .page-link {
+        background: #fff;
+        color: #36544d;
+        border-color: #cdded6;
+    }
+
+    html[data-theme='light'] .category-pagination .active > .page-link {
+        background: #f2bc72;
+        color: #271b0c;
+    }
+
+    html[data-theme='light'] .field-error {
+        color: #b42140;
+    }
+
+    html[data-theme='light'] .content-wrap :is(a, button):focus-visible {
+        outline-color: #247e6d;
+    }
+
+    /* No dark frames around icons in light mode. Accents stay readable on white. */
+
+    html[data-theme='light'] .content-wrap :is(.summary-card strong, .summary-card small) {
+        color: #fff;
+    }
+
+    html[data-theme='light']
+        .content-wrap
+        :is(
+            .category-header-icon,
+            .category-name-cell > span,
+            .restaurant-table-icon,
+            .kitchen-icon,
+            .panel-icon,
+            .report-stat > span,
+            .report-panel-header > div > span,
+            .kitchen-column-header > span,
+            .catalog-empty-icon,
+            .category-icon-button,
+            .summary-icon
+        ) {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+    }
+
+    html[data-theme='light']
+        :is(.category-header-icon, .restaurant-table-icon, .category-icon-button, .catalog-empty-icon) {
+        color: #008f8a;
+    }
+
+    html[data-theme='light']
+        :is(.category-header-icon, .category-name-cell > span):has([data-icon='categorias']) {
+        color: #8052df;
+    }
+
+    html[data-theme='light'] .category-icon-button.is-danger {
+        color: #de235c;
+        background: transparent;
+        border-color: transparent;
+    }
+
+    html[data-theme='light'] .category-icon-button:hover {
+        background: #dcf6ed;
+    }
+
+    html[data-theme='light'] .category-icon-button.is-danger:hover {
+        background: #ffe3ec;
+    }
+
+    html[data-theme='light'] .panel-icon {
+        color: #d66b12;
+    }
+
+    html[data-theme='light']
+        :is(
+            .kitchen-row:nth-child(1) .kitchen-icon,
+            .kitchen-column.is-pendiente .kitchen-column-header > span
+        ) {
+        color: #b87900;
+    }
+
+    html[data-theme='light']
+        :is(
+            .kitchen-row:nth-child(2) .kitchen-icon,
+            .kitchen-column.is-en_preparacion .kitchen-column-header > span
+        ) {
+        color: #1675d1;
+    }
+
+    html[data-theme='light']
+        :is(.kitchen-row:nth-child(3) .kitchen-icon, .kitchen-column.is-lista .kitchen-column-header > span) {
+        color: #07894f;
+    }
+
+    html[data-theme='light'] .restaurant-table.is-ocupada .restaurant-table-icon {
+        color: #de235c;
+    }
+
+    html[data-theme='light'] .restaurant-table.is-reservada .restaurant-table-icon {
+        color: #b87900;
+    }
+
+    html[data-theme='light'] :is(.product-photo-empty, .picker-placeholder) {
+        color: #d16b0b;
+        background: #fff2dc;
+        border-color: #f6d6a7;
+    }
+
+    html[data-theme='light'] .product-photo-preview {
+        background: linear-gradient(135deg, #fff1db, #e1f7ed);
+    }
+
+    html[data-theme='light'] .theme-picker {
+        background: #f0f3fc;
+        border-color: #d4ddef;
+    }
+
+    html[data-theme='light'] .theme-choice[data-theme-choice='light'] {
+        color: #b87900;
+    }
+
+    html[data-theme='light'] .theme-choice[data-theme-choice='dark'] {
+        color: #8052df;
+    }
+
+    html[data-theme='light'] .theme-choice[aria-pressed='true'] {
+        background: #ffe9bf;
+        border-color: #f0cb8a;
+    }
+
+    html[data-theme='light'] .theme-choice:hover {
+        background: #e1e9fc;
+    }
+
+    html[data-theme='light'] :is(.mini-green, .menu-stat-green, .report-stat-green) {
+        background: linear-gradient(125deg, #def8ea, #f7fffa);
+    }
+
+    html[data-theme='light'] :is(.mini-red, .menu-stat-red, .report-stat-red) {
+        background: linear-gradient(125deg, #ffe1ec, #fff7fa);
+    }
+
+    html[data-theme='light'] :is(.mini-gold, .menu-stat-gold, .report-stat-gold) {
+        background: linear-gradient(125deg, #ffedc3, #fffaf0);
+    }
+
+    html[data-theme='light'] :is(.mini-navy, .menu-stat-teal, .report-stat-teal) {
+        background: linear-gradient(125deg, #dcf5f5, #f3fcff);
+    }
+
+    html[data-theme='light'] .summary-red {
+        background: linear-gradient(120deg, #dd1d57, #b51c68);
+    }
+
+    html[data-theme='light'] .summary-green {
+        background: linear-gradient(120deg, #07845c, #07666b);
+    }
+
+    html[data-theme='light'] .summary-navy {
+        background: linear-gradient(120deg, #2266da, #5c3fbe);
+    }
+
+    html[data-theme='light'] .summary-gold {
+        background: linear-gradient(120deg, #ffc64b, #ffad42);
+    }
+
+    html[data-theme='light'] .content-wrap .summary-gold :is(strong, small, .summary-icon) {
+        color: #563509;
+    }
+
+    html[data-theme='light']
+        :is(.category-card-header, .category-list-header, .report-panel-header, .catalog-header) {
+        background: linear-gradient(110deg, #e6f7f1, #eef1fc);
+    }
+
+    html[data-theme='light'] .restaurant-table.is-disponible {
+        background: linear-gradient(140deg, #e0f8eb, #fff);
+    }
+
+    html[data-theme='light'] .restaurant-table.is-ocupada {
+        background: linear-gradient(140deg, #ffe4ed, #fff);
+    }
+
+    html[data-theme='light'] .restaurant-table.is-reservada {
+        background: linear-gradient(140deg, #fff0ce, #fff);
+    }
+
+    html[data-theme='light'] .category-status.is-active {
+        color: #14683e;
+        background: #c9f2db;
+    }
+
+    html[data-theme='light'] .category-status.is-busy {
+        color: #b1214b;
+        background: #ffd5e2;
+    }
+
+    html[data-theme='light'] .category-status.is-inactive {
+        color: #536478;
+        background: #e4eaf1;
+    }
+
+    html[data-theme='light'] .user-role-badge {
+        color: #7140bd;
+        background: #eaddff;
+    }
+
+    html[data-theme='light'] .weekly-bar-track {
+        background: #edf1fb;
+        border-color: #dce3f2;
+    }
+
+    html[data-theme='light'] .weekly-bar-track > span,
+    html[data-theme='light'] .report-bar {
+        background: linear-gradient(0deg, #e88712, #ffc745);
+    }
+
+    html[data-theme='light'] .weekly-day:nth-child(3n + 2) .weekly-bar-track > span,
+    html[data-theme='light'] .report-bar-column:nth-child(3n + 2) .report-bar {
+        background: linear-gradient(0deg, #0b9878, #35d4a6);
+    }
+
+    html[data-theme='light'] .weekly-day:nth-child(3n) .weekly-bar-track > span,
+    html[data-theme='light'] .report-bar-column:nth-child(3n) .report-bar {
+        background: linear-gradient(0deg, #5350cf, #5295f5);
+    }
+
+    @media (max-width: 767.98px) {
+        .topbar-actions {
+            gap: 0.5rem !important;
+        }
+
+        .theme-choice {
+            width: 32px;
+            height: 34px;
+        }
+
+        .topbar-actions .online-badge {
+            display: none;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .topbar > .ms-3 {
+            margin-left: 0.6rem !important;
+            min-width: 0;
+        }
+
+        .topbar-actions .user-avatar {
+            display: none;
+        }
+
+        .topbar-title {
+            font-size: 0.8rem;
+        }
+
+        .theme-picker {
+            margin-left: 0.45rem;
+        }
+    }
+}

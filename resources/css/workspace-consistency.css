@@ -1,0 +1,429 @@
+/* CONTROLES COMPARTIDOS — dimensiones de campos, tablas y estados de edición. */
+
+/* Shared form/table geometry only. No login or kitchen-board selectors. */
+
+@media screen {
+    .app-appearance .content-wrap {
+        --control-height: 44px;
+        --form-gap: 1.1rem;
+        --workspace-focus: #73d9c3;
+    }
+
+    /* Cabeceras de gestión: título y acción principal, con acceso directo a la consulta. */
+    .module-heading-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+    }
+
+    .module-list-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 44px;
+        padding: 0.3rem 0.15rem;
+        color: var(--text-neutral);
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--line-neutral);
+        text-underline-offset: 0.28em;
+    }
+
+    .module-list-link:hover {
+        color: var(--text-neutral);
+        text-decoration-color: currentColor;
+    }
+    .module-list-link:focus-visible {
+        outline: 2px solid var(--workspace-focus);
+        outline-offset: 3px;
+    }
+    .app-appearance #listado {
+        scroll-margin-top: 6.5rem;
+    }
+    .app-appearance #listado:focus-visible {
+        outline: 2px solid var(--workspace-focus);
+        outline-offset: 3px;
+    }
+
+    .module-intro .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .module-intro .eyebrow::before {
+        content: '';
+        width: 1.25rem;
+        height: 2px;
+        background: currentColor;
+    }
+
+    html[data-theme='light'] .app-appearance .content-wrap {
+        --workspace-focus: #237e6c;
+    }
+
+    html[data-theme] .app-appearance .workspace-editor {
+        border-radius: 14px;
+    }
+
+    html[data-theme] .app-appearance .workspace-editor > summary {
+        min-height: 62px;
+        padding: 1rem 1.25rem;
+    }
+
+    html[data-theme] .app-appearance .workspace-editor > summary:focus-visible {
+        outline: 2px solid var(--workspace-focus);
+        outline-offset: -4px;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .workspace-editor > .editor-guidance {
+        color: #c6d9d5;
+        line-height: 1.6;
+    }
+
+    /* The disclosure already names the form; retain its inner heading for assistive technology. */
+
+    html[data-theme] .app-appearance .content-wrap .workspace-editor .category-card-header {
+        min-height: 0;
+        padding: 0.85rem 1.25rem;
+        background: transparent;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .workspace-editor .category-card-header h3 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .workspace-editor .category-card-header p {
+        color: #b6c8c3;
+        margin: 0;
+    }
+
+    html[data-theme='light'] .app-appearance .content-wrap .workspace-editor .category-card-header p {
+        color: #415b66;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .workspace-editor .category-empty.module-alert {
+        min-height: 0;
+        padding: 1.15rem;
+        text-align: left;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .workspace-editor .category-empty.module-alert p {
+        color: #e1cfac;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        .content-wrap
+        :is(.catalog-empty-icon, .category-name-cell .product-photo-empty) {
+        background: #355864;
+        border: 1px solid #547480;
+    }
+
+    html[data-theme] .app-appearance .workspace-editor .category-form {
+        max-width: 940px;
+        padding: 1.4rem;
+        gap: var(--form-gap);
+    }
+
+    html[data-theme]
+        .app-appearance
+        .content-wrap
+        :is(.category-form, .order-main-fields, .order-line, .report-filter-card)
+        label:not(.category-switch) {
+        font-size: 0.8rem;
+        font-weight: 650;
+        line-height: 1.5;
+        margin-bottom: 0.4rem;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .content-wrap
+        :is(.category-form, .order-form, .report-filter-card)
+        :is(
+            input[type='text'],
+            input[type='email'],
+            input[type='password'],
+            input[type='number'],
+            input[type='date'],
+            input[type='search'],
+            select
+        ) {
+        min-height: var(--control-height);
+        border-radius: 9px;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        padding: 0.65rem 0.8rem;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .category-form textarea {
+        min-height: 108px;
+        padding: 0.75rem 0.8rem;
+        border-radius: 9px;
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .content-wrap
+        :is(.category-form, .order-form, .report-filter-card)
+        :is(input, select, textarea):focus-visible {
+        outline: 2px solid var(--workspace-focus);
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+
+    html[data-theme] .app-appearance .content-wrap :is(.field-error, .field-hint) {
+        display: block;
+        font-size: 0.74rem;
+        line-height: 1.5;
+        margin-top: 0.3rem;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .field-error {
+        color: #ff9484;
+    }
+
+    html[data-theme='light'] .app-appearance .content-wrap .field-error {
+        color: #a62f24;
+    }
+
+    html[data-theme] .app-appearance .editor-errors {
+        color: #ffd7cf;
+        border-color: #965046;
+        background: #3c2523;
+    }
+
+    html[data-theme='light'] .app-appearance .editor-errors {
+        color: #892b20;
+        border-color: #daa69d;
+        background: #fff0eb;
+    }
+
+    html[data-theme] .app-appearance .content-wrap :is(.category-form-actions, .order-form-footer) {
+        gap: 0.75rem;
+    }
+
+    html[data-theme] .app-appearance .category-form-actions {
+        border-top: 1px solid #74889138;
+        padding-top: 1.1rem;
+        margin-top: 0.3rem;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .content-wrap
+        :is(
+            .category-save-button,
+            .category-secondary-button,
+            .category-filter-button,
+            .category-clear-button,
+            .order-add-line,
+            .service-view-button,
+            .report-action-button,
+            .order-state-button
+        ) {
+        min-height: var(--control-height);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.65rem 0.95rem;
+        border-radius: 9px;
+        font-size: 0.78rem;
+        font-weight: 650;
+        line-height: 1.4;
+        text-decoration: none;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .content-wrap
+        :is(.category-icon-button, .category-icon-button:has(.workspace-action-label)) {
+        min-height: 40px;
+        min-width: 40px;
+        border-radius: 8px;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .content-wrap
+        :is(
+            .category-save-button,
+            .category-secondary-button,
+            .category-filter-button,
+            .category-clear-button,
+            .category-icon-button,
+            .order-state-button,
+            .service-view-button
+        ):focus-visible {
+        outline: 2px solid var(--workspace-focus);
+        outline-offset: 3px;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .content-wrap
+        :is(.category-save-button, .category-filter-button, .category-secondary-button):disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .content-wrap
+        :is(.category-toolbar, .product-toolbar, .user-toolbar, .report-filter-card) {
+        padding: 1rem 1.25rem;
+        gap: 0.9rem;
+    }
+
+    html[data-theme] .app-appearance .content-wrap :is(.catalog-search, .catalog-filter) {
+        min-height: var(--control-height);
+        border-radius: 9px;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .catalog-search input {
+        font-size: 0.83rem;
+        min-height: 42px;
+    }
+
+    html[data-theme] .app-appearance .content-wrap :is(.category-list-header, .category-card-header) {
+        padding: 1.1rem 1.25rem;
+        min-height: 76px;
+    }
+
+    html[data-theme] .app-appearance .content-wrap :is(.category-list-header, .category-card-header) h3 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    html[data-theme] .app-appearance .content-wrap :is(.category-list-header, .category-card-header) p {
+        font-size: 0.75rem;
+        line-height: 1.5;
+        margin-top: 0.3rem;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .category-table th {
+        padding: 0.85rem 1rem;
+        font-size: 0.69rem;
+        letter-spacing: 0.045em;
+        line-height: 1.5;
+        font-weight: 700;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .category-table td {
+        padding: 1rem;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+        font-variant-numeric: tabular-nums;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .category-table td strong {
+        font-size: 0.82rem;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .category-table td small {
+        font-size: 0.71rem;
+        line-height: 1.5;
+    }
+
+    html[data-theme] .app-appearance .content-wrap :is(.category-row-actions, .order-actions) {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    html[data-theme] .app-appearance .content-wrap :is(.category-status, .order-status) {
+        font-size: 0.68rem;
+        padding: 0.32rem 0.6rem;
+        border-radius: 7px;
+        line-height: 1.5;
+        white-space: nowrap;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .category-pagination {
+        padding: 1rem 1.25rem;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .pagination {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    html[data-theme] .app-appearance .content-wrap .page-link {
+        min-height: 38px;
+        min-width: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 7px;
+    }
+
+    @media (min-width: 768px) {
+        .app-appearance .category-table-wrap .category-table {
+            min-width: 660px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .app-appearance .module-intro > div {
+            flex-basis: 100%;
+        }
+        .module-heading-actions {
+            gap: 0.25rem 1.25rem;
+        }
+
+        html[data-theme] .app-appearance .content-wrap .category-table tr {
+            padding: 0.85rem 1rem;
+        }
+
+        html[data-theme] .app-appearance .content-wrap .category-table td {
+            padding: 0.5rem 0;
+            gap: 0.85rem;
+        }
+
+        html[data-theme] .app-appearance .content-wrap .category-table td::before {
+            font-size: 0.67rem;
+            flex-shrink: 0;
+        }
+
+        html[data-theme] .app-appearance .content-wrap .category-table th {
+            width: auto;
+        }
+
+        html[data-theme] .app-appearance .workspace-editor .category-form {
+            padding: 1.15rem;
+        }
+
+        html[data-theme]
+            .app-appearance
+            .content-wrap
+            :is(.category-form, .order-form, .report-filter-card)
+            :is(
+                input[type='text'],
+                input[type='email'],
+                input[type='password'],
+                input[type='number'],
+                input[type='date'],
+                input[type='search'],
+                textarea,
+                select
+            ) {
+            font-size: 1rem;
+        }
+    }
+}

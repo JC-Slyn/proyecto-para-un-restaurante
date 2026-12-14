@@ -1,0 +1,13 @@
+{
+    "indentSize": 4,
+    "wrapLineLength": 110,
+    "wrapAttributes": "force-expand-multiline",
+    "wrapAttributesMinAttrs": 3,
+    "indentInnerHtml": true,
+    "endWithNewLine": true,
+    "endOfLine": "LF",
+    "sortTailwindcssClasses": false,
+    "sortHtmlAttributes": "none",
+    "noMultipleEmptyLines": true,
+    "phpVersion": "8.2"
+}

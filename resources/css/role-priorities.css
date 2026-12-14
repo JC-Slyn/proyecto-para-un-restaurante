@@ -1,0 +1,146 @@
+/* Acciones del turno. El enlace destacado es también el primero en el orden de lectura. */
+@media screen {
+    .dashboard-hub .role-priorities {
+        margin-block: clamp(1.25rem, 2.5vw, 2rem);
+    }
+
+    .role-priorities > header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .role-priorities > header > div > span {
+        color: var(--dash-muted);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.075em;
+        text-transform: uppercase;
+    }
+
+    .role-priorities h3,
+    .dashboard-hub .dashboard-section-title h3 {
+        margin: 0.2rem 0 0;
+        color: var(--dash-text);
+        font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+    }
+
+    .role-priorities .dashboard-refresh {
+        min-height: 40px;
+        color: var(--dash-text);
+        font-size: 0.8rem;
+    }
+
+    .role-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 0.55rem 0.85rem;
+    }
+
+    .role-actions .role-action {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        min-width: 0;
+        padding: 0.75rem 1.05rem;
+        border: 1px solid var(--dash-line);
+        border-radius: 12px;
+        background: var(--dash-surface);
+        color: var(--dash-text);
+        text-decoration: none;
+    }
+
+    .role-action > .app-icon {
+        box-sizing: content-box;
+        flex: 0 0 auto;
+        padding: 0.45rem;
+        border-radius: 8px;
+    }
+
+    .role-action > span {
+        display: grid;
+        gap: 0.15rem;
+        min-width: 0;
+    }
+
+    .role-action strong {
+        font-size: 0.95rem;
+        line-height: 1.25;
+    }
+    .role-action small {
+        color: var(--dash-muted);
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+    .role-action b {
+        margin-left: auto;
+        font-size: 1.1rem;
+        font-weight: 400;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .role-action.is-featured {
+        grid-row: span 2;
+        padding: clamp(1rem, 2vw, 1.65rem);
+        color: #fff;
+        background: #264943;
+        border-color: #437067;
+    }
+
+    .role-action.is-featured strong {
+        font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+    }
+    .role-action.is-featured small {
+        color: #e2eee8;
+    }
+    .role-action.is-featured > .app-icon {
+        padding: 0.7rem;
+        background: #355d55;
+    }
+    .role-action.is-featured b {
+        font-size: 1.35rem;
+    }
+
+    html[data-theme] body.app-appearance .app-shell .content-wrap .role-action.is-featured:hover {
+        background: #30574f;
+    }
+
+    .role-secondary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.15rem 0.9rem;
+        padding-top: 0.35rem;
+    }
+
+    .role-secondary a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        color: var(--dash-muted);
+        font-size: 0.8rem;
+        text-underline-offset: 0.22em;
+    }
+
+    .role-secondary a:hover {
+        color: var(--dash-text);
+    }
+
+    @media (max-width: 767.98px) {
+        .role-actions {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .role-actions .role-action {
+            min-height: 58px;
+            padding: 0.65rem 0.85rem;
+        }
+        .role-actions .role-action.is-featured {
+            grid-row: auto;
+        }
+        .role-priorities .dashboard-refresh small {
+            display: none;
+        }
+    }
+}

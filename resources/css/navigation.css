@@ -1,0 +1,101 @@
+/* NAVEGACIÓN FLUIDA — progreso, errores y transición entre secciones. */
+
+/* Keep the previous panel visible while the next one is prepared. No blank screen. */
+
+.navigation-progress {
+    position: fixed;
+    z-index: 1100;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    background: #478f8040;
+}
+
+.navigation-progress::after {
+    content: '';
+    display: block;
+    height: 100%;
+    width: 38%;
+    background: #67dbc1;
+    border-radius: 2px;
+    animation: panel-progress 1.4s ease-in-out infinite;
+}
+
+.navigation-progress[hidden],
+.navigation-error[hidden] {
+    display: none;
+}
+
+.is-panel-loading .sidebar .nav-link {
+    cursor: progress;
+}
+
+[data-navigation-content]:focus {
+    outline: none;
+}
+
+[data-navigation-content] #registro {
+    scroll-margin-top: 95px;
+}
+
+.navigation-error {
+    position: fixed;
+    z-index: 1100;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    border: 1px solid #778b96;
+    background: #20323d;
+    color: #fff;
+    box-shadow: 0 8px 30px #0005;
+    font-size: 0.8rem;
+}
+
+.navigation-error button {
+    border: 1px solid #86abaf;
+    border-radius: 6px;
+    padding: 0.4rem 0.65rem;
+    background: #315450;
+    color: #fff;
+}
+
+.navigation-error button:focus-visible {
+    outline: 2px solid #9aead7;
+    outline-offset: 3px;
+}
+
+@keyframes panel-progress {
+    from {
+        transform: translateX(-110%);
+    }
+
+    to {
+        transform: translateX(365%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navigation-progress::after {
+        animation: none;
+        width: 100%;
+        opacity: 0.6;
+    }
+}
+
+@media print {
+    .navigation-progress,
+    .navigation-error {
+        display: none !important;
+    }
+}

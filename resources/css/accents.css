@@ -1,0 +1,899 @@
+/* COLORES SEMÁNTICOS — tarjetas, indicadores y etapas de cocina. */
+
+/* Shared colors only: kitchen keeps its existing board, controls and workflow. */
+
+@media screen {
+    html[data-theme] .app-appearance {
+        --icon-red: #ef6952;
+    }
+
+    html[data-theme='dark'] .app-appearance .restaurant-table.is-ocupada {
+        background: linear-gradient(145deg, #42241e, #181716);
+        border-color: #9f4939;
+    }
+
+    html[data-theme='dark'] .app-appearance .restaurant-table.is-ocupada .restaurant-table-icon {
+        color: #ff7865;
+        background: #4a2b22;
+        border-color: #a14d38;
+    }
+
+    html[data-theme='dark'] .app-appearance .category-status.is-busy {
+        color: #ff9984;
+        background: #4d241c;
+    }
+
+    html[data-theme] .app-appearance .sidebar {
+        background: #171e1c;
+        border-color: #313d36;
+        box-shadow: 5px 0 22px #00000012;
+    }
+
+    html[data-theme] .app-appearance .sidebar-brand {
+        background: #171e1c;
+        border-color: #313d36;
+    }
+
+    html[data-theme] .app-appearance .sidebar-nav {
+        scrollbar-color: #43564b #171e1c;
+    }
+
+    html[data-theme] .app-appearance .sidebar .nav-section {
+        color: #a4b8ab;
+    }
+
+    html[data-theme] .app-appearance .sidebar .nav-link {
+        color: #d8e6dd;
+    }
+
+    html[data-theme] .app-appearance .sidebar .nav-link.active {
+        color: #fff6e6;
+        background: linear-gradient(110deg, #59432c, #352e24);
+        border-color: #a77c455e;
+        box-shadow: inset 3px 0 0 #efbb72;
+    }
+
+    html[data-theme] .app-appearance .sidebar .nav-link:not(.active):hover {
+        background: #2b3b30;
+        border-color: #49664f;
+    }
+
+    html[data-theme] .app-appearance .logout-button {
+        color: #d8e6dd;
+        background: #222d26;
+        border-color: #415446;
+    }
+
+    html[data-theme] .app-appearance .sidebar .nav-link .app-icon {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        color: #6cf0d5;
+        filter: drop-shadow(0 0 3px currentColor)
+            drop-shadow(0 0 8px color-mix(in srgb, currentColor 24%, transparent));
+    }
+
+    html[data-theme] .app-appearance .sidebar .nav-link .app-icon[data-icon='pedidos'] {
+        color: #ff7865;
+    }
+
+    html[data-theme] .app-appearance .sidebar .nav-link .app-icon[data-icon='cocina'] {
+        color: #ffc077;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .sidebar
+        .nav-link
+        .app-icon:is([data-icon='reloj'], [data-icon='menu']) {
+        color: #ffdb72;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .sidebar
+        .nav-link
+        .app-icon:is([data-icon='categorias'], [data-icon='usuarios']) {
+        color: #c2a4ff;
+    }
+
+    html[data-theme] .app-appearance .sidebar .nav-link .app-icon[data-icon='clientes'] {
+        color: #77d6ff;
+    }
+
+    html[data-theme] .app-appearance .sidebar .nav-link .app-icon[data-icon='reportes'] {
+        color: #72efb6;
+    }
+
+    .app-appearance :is(.mini-green, .menu-stat-green, .report-stat-green) {
+        --card-accent: #168860;
+        --card-neon: #68f0b6;
+    }
+
+    .app-appearance :is(.mini-red, .menu-stat-red, .report-stat-red) {
+        --card-accent: #c23829;
+        --card-neon: #ff7865;
+    }
+
+    .app-appearance :is(.mini-gold, .menu-stat-gold, .report-stat-gold) {
+        --card-accent: #b87b0c;
+        --card-neon: #ffdb6c;
+    }
+
+    .app-appearance :is(.mini-navy, .menu-stat-teal, .report-stat-teal) {
+        --card-accent: #2583a6;
+        --card-neon: #79dfff;
+    }
+
+    html[data-theme] .app-appearance :is(.mini-card, .menu-stat, .report-stat) {
+        border-top-width: 1px;
+        border-left: 4px solid var(--card-accent);
+    }
+
+    html[data-theme='light'] .app-appearance :is(.mini-card, .menu-stat, .report-stat) {
+        background: linear-gradient(
+            115deg,
+            color-mix(in srgb, var(--card-accent) 17%, white),
+            color-mix(in srgb, var(--card-accent) 6%, white)
+        );
+        border-top-color: color-mix(in srgb, var(--card-accent) 28%, white);
+        border-right-color: color-mix(in srgb, var(--card-accent) 28%, white);
+        border-bottom-color: color-mix(in srgb, var(--card-accent) 28%, white);
+        box-shadow: 0 5px 15px color-mix(in srgb, var(--card-accent) 10%, transparent);
+    }
+
+    html[data-theme='dark'] .app-appearance :is(.mini-card, .menu-stat, .report-stat) {
+        background: linear-gradient(120deg, color-mix(in srgb, var(--card-accent) 25%, #101817), #101718);
+        border-top-color: color-mix(in srgb, var(--card-accent) 45%, #28312e);
+        border-right-color: color-mix(in srgb, var(--card-accent) 45%, #28312e);
+        border-bottom-color: color-mix(in srgb, var(--card-accent) 45%, #28312e);
+        border-left-color: var(--card-neon);
+        box-shadow: 0 5px 18px #0003;
+    }
+
+    html[data-theme='light'] .app-appearance article.menu-stat .menu-stat-icon {
+        display: grid;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        :is(.mini-card > .app-icon, .menu-stat-icon, .report-stat > span) {
+        color: var(--card-accent);
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+
+    html[data-theme='dark']
+        .app-appearance
+        :is(.mini-card > .app-icon, .menu-stat-icon, .report-stat > span) {
+        color: var(--card-neon);
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .content-wrap
+        :is(
+            .menu-stat-icon,
+            .summary-icon,
+            .panel-icon,
+            .restaurant-table-icon,
+            .category-icon-button,
+            .report-stat > span,
+            .kitchen-icon,
+            .kitchen-column-header > span
+        )
+        .app-icon,
+    html[data-theme] .app-appearance .content-wrap .mini-card > .app-icon {
+        filter: drop-shadow(0 0 2px color-mix(in srgb, currentColor 38%, transparent))
+            drop-shadow(0 0 7px color-mix(in srgb, currentColor 22%, transparent));
+    }
+
+    html[data-theme='light'] .app-appearance .content-wrap :is(.mini-card, .menu-stat, .report-stat) strong {
+        color: #203b35;
+    }
+
+    html[data-theme='dark'] .app-appearance .content-wrap :is(.mini-card, .menu-stat, .report-stat) strong {
+        color: #edfff7;
+    }
+
+    html[data-theme] .app-appearance .summary-red {
+        background: linear-gradient(115deg, #c63728, #992c20);
+    }
+
+    html[data-theme='light'] .app-appearance .summary-green {
+        background: linear-gradient(115deg, #12815a, #0c6754);
+    }
+
+    html[data-theme='light'] .app-appearance .summary-navy {
+        background: linear-gradient(115deg, #b96721, #985014);
+    }
+
+    html[data-theme='light'] .app-appearance .summary-gold {
+        background: linear-gradient(115deg, #f4c75d, #e6ab3e);
+    }
+
+    html[data-theme='light'] .app-appearance .summary-card {
+        box-shadow: 0 5px 14px #44301218;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        :is(
+            .category-list-header,
+            .category-card-header,
+            .catalog-header,
+            .floor-tabs-header,
+            .report-panel-header
+        ) {
+        background: linear-gradient(100deg, #eaf3ee, #fbf8ef);
+        border-bottom-color: #d2e0d8;
+    }
+
+    html[data-theme='dark']
+        .app-appearance
+        :is(
+            .category-list-header,
+            .category-card-header,
+            .catalog-header,
+            .floor-tabs-header,
+            .report-panel-header
+        ) {
+        background: linear-gradient(100deg, #183027, #171d1b);
+        border-bottom-color: #344f41;
+    }
+
+    html[data-theme='light'] .app-appearance .weekly-day:nth-child(n) .weekly-bar-track > span,
+    html[data-theme='light'] .app-appearance .report-bar-column:nth-child(n) .report-bar {
+        background: linear-gradient(0deg, #c28938, #f1c774);
+    }
+
+    html[data-theme='light'] .app-appearance .weekly-day:nth-child(3n + 2) .weekly-bar-track > span,
+    html[data-theme='light'] .app-appearance .report-bar-column:nth-child(3n + 2) .report-bar {
+        background: linear-gradient(0deg, #26816c, #79d5b1);
+    }
+
+    /* Matching kitchen colors without changing a single column or action. */
+
+    .app-appearance .kitchen-column.is-pendiente {
+        --column-accent: #ae7415;
+        --column-neon: #ffdb72;
+    }
+
+    .app-appearance .kitchen-column.is-en_preparacion {
+        --column-accent: #c43f62;
+        --column-neon: #ff85a4;
+    }
+
+    .app-appearance .kitchen-column.is-lista {
+        --column-accent: #128467;
+        --column-neon: #67edc3;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-column {
+        background: color-mix(in srgb, var(--column-accent) 5%, white);
+        border-color: color-mix(in srgb, var(--column-accent) 26%, white);
+        border-top: 3px solid var(--column-accent);
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-column-header {
+        background: color-mix(in srgb, var(--column-accent) 14%, white);
+        border-color: color-mix(in srgb, var(--column-accent) 24%, white);
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-column .kitchen-column-header > span {
+        color: var(--column-accent);
+        background: transparent;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-column-header > strong {
+        background: #ffffffc9;
+        color: #294038;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-ticket {
+        background: #fff;
+        border-color: #dce4de;
+        box-shadow: 0 4px 12px #2740300b;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-location {
+        background: #e9f2ed;
+        color: #285f45;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-products li b {
+        background: #e8f4eb;
+        color: #256347;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-note {
+        background: #fff3d9;
+        color: #815a16;
+        border-color: #eed69f;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-next-button {
+        background: #207252;
+        border-color: #207252;
+        color: #fff;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-next-button:hover {
+        background: #17593f;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-cancel-button {
+        background: #fff0f3;
+        color: #b42c51;
+        border-color: #e9beca;
+    }
+
+    html[data-theme='dark'] .app-appearance .kitchen-column {
+        background: #111917;
+        border-color: color-mix(in srgb, var(--column-accent) 55%, #22392c);
+        border-top: 3px solid var(--column-neon);
+    }
+
+    html[data-theme='dark'] .app-appearance .kitchen-column-header {
+        background: color-mix(in srgb, var(--column-accent) 20%, #121c17);
+        border-color: #334738;
+    }
+
+    html[data-theme='dark'] .app-appearance .kitchen-column .kitchen-column-header > span {
+        color: var(--column-neon);
+        background: transparent;
+    }
+
+    html[data-theme='dark'] .app-appearance .kitchen-ticket {
+        background: linear-gradient(145deg, #192521, #111918);
+        border-color: #364d41;
+    }
+}
+
+/* Stronger light theme: pale canvas, deep colored blocks and white pictograms. */
+
+@media screen {
+    html[data-theme='light'] body.app-appearance,
+    html[data-theme='light'] .app-appearance :is(.app-shell, .app-main, .content-wrap) {
+        background: #e7edef;
+    }
+
+    html[data-theme='light'] .app-appearance .topbar {
+        background: #f3f6f7;
+        border-color: #cbd7dc;
+    }
+
+    html[data-theme='light'] .app-appearance .sidebar .nav-link .app-icon[data-icon] {
+        color: #fff;
+        filter: drop-shadow(0 0 4px #ffffff45);
+    }
+
+    html[data-theme='light'] .app-appearance .dashboard-heading {
+        background: linear-gradient(115deg, #234f52, #283d58);
+        border-color: #3f6b70;
+        border-left-color: #6dd4ba;
+    }
+
+    html[data-theme='light'] .app-appearance .content-wrap .dashboard-heading :is(h2, p, .eyebrow) {
+        color: #fff !important;
+    }
+
+    html[data-theme='light'] .app-appearance .dashboard-heading .date-chip {
+        color: #fff;
+        background: #ffffff12;
+        border-color: #ffffff45;
+    }
+
+    html[data-theme='light'] .app-appearance .summary-gold {
+        background: linear-gradient(115deg, #936214, #734914);
+    }
+
+    html[data-theme='light'] .app-appearance .content-wrap .summary-card :is(strong, small, .summary-icon) {
+        color: #fff;
+    }
+
+    html[data-theme='light'] .app-appearance :is(.mini-card, .menu-stat, .report-stat) {
+        background: linear-gradient(
+            120deg,
+            color-mix(in srgb, var(--card-accent) 83%, #172633),
+            color-mix(in srgb, var(--card-accent) 58%, #172633)
+        );
+        border-color: color-mix(in srgb, var(--card-accent) 72%, #172633);
+        border-left-color: var(--card-neon) !important;
+        box-shadow: 0 6px 16px #17332e22;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        .content-wrap
+        :is(.mini-card, .menu-stat, .report-stat)
+        :is(strong, small, p, span) {
+        color: #fff !important;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        :is(.mini-card, .menu-stat, .report-stat):is(:hover, :focus-visible) {
+        border-right-color: #9fcfcb;
+        box-shadow: 0 7px 20px #17332e30;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        :is(
+            .category-list-card,
+            .category-form-card,
+            .order-form-card,
+            .menu-catalog,
+            .report-panel,
+            .dashboard-panel,
+            .service-detail-card
+        ) {
+        background: #f1f5f5;
+        border-color: #c5d4da;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        :is(
+            .category-list-header,
+            .category-card-header,
+            .catalog-header,
+            .report-panel-header,
+            .panel-header,
+            .service-detail-card > header
+        ) {
+        background: linear-gradient(110deg, #263e4e, #285655);
+        border-color: #3c646a;
+    }
+
+    html[data-theme='light'] .app-appearance .panel-header {
+        padding: 0.7rem 0.85rem;
+        border-radius: 10px 10px 0 0;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        .content-wrap
+        :is(
+            .category-list-header,
+            .category-card-header,
+            .catalog-header,
+            .report-panel-header,
+            .panel-header,
+            .service-detail-card > header
+        )
+        :is(h3, p, strong, small) {
+        color: #fff;
+    }
+
+    html[data-theme='light'] .app-appearance :is(.catalog-count, .panel-header .soon-badge) {
+        color: #fff;
+        background: #ffffff1a;
+        border-color: #ffffff33;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        :is(.category-toolbar, .product-toolbar, .user-toolbar, .report-filter-card, .floor-tabs-header) {
+        background: #dce8e9;
+        border-color: #bdcfd2;
+    }
+
+    html[data-theme='light'] .app-appearance .category-table thead {
+        background: #d7e3e6;
+    }
+
+    html[data-theme='light'] .app-appearance .category-table tbody tr:nth-child(even) {
+        background: #eaf0f2;
+    }
+
+    html[data-theme='light'] .app-appearance .category-table tbody tr:hover {
+        background: #dcece8;
+    }
+
+    html[data-theme='light'] .app-appearance .workspace-editor {
+        background: #234951;
+        border-color: #35636b;
+    }
+
+    html[data-theme='light'] .app-appearance .workspace-editor > summary {
+        color: #fff;
+    }
+
+    html[data-theme='light'] .app-appearance .workspace-editor > summary:hover {
+        background: #2d5960;
+    }
+
+    html[data-theme='light'] .app-appearance .workspace-editor .editor-guidance {
+        color: #e0eeeb;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        .content-wrap
+        :is(
+            .category-save-button,
+            .category-filter-button,
+            .category-secondary-button,
+            .category-clear-button,
+            .report-action-button,
+            .order-add-line,
+            .service-view-button,
+            .workspace-primary-link,
+            .kitchen-next-button,
+            .order-state-button.is-primary,
+            .btn-dark,
+            .btn-outline-secondary,
+            .category-icon-button
+        ) {
+        color: #fff;
+        background: #203d49;
+        border-color: #375766;
+        box-shadow: 0 3px 7px #15323c18;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        .content-wrap
+        :is(
+            .category-save-button,
+            .category-filter-button,
+            .category-secondary-button,
+            .category-clear-button,
+            .report-action-button,
+            .order-add-line,
+            .service-view-button,
+            .workspace-primary-link,
+            .kitchen-next-button,
+            .order-state-button.is-primary,
+            .btn-dark,
+            .btn-outline-secondary,
+            .category-icon-button
+        ):hover {
+        color: #fff;
+        background: #305766;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        .content-wrap
+        :is(.category-icon-button.is-danger, .order-state-button.is-danger, .kitchen-cancel-button) {
+        background: #882f25;
+        color: #fff;
+        border-color: #aa4939;
+    }
+
+    html[data-theme='light'] .app-appearance .floor-tab {
+        background: #47616b;
+        color: #fff;
+        border-color: #526f78;
+    }
+
+    html[data-theme='light'] .app-appearance .floor-tab.active {
+        background: #185749;
+        color: #fff;
+        border-color: #267967;
+    }
+
+    html[data-theme='light'] .app-appearance .floor-tab span {
+        color: #fff;
+        background: #ffffff20;
+    }
+
+    html[data-theme='light'] .app-appearance .workspace-periods a {
+        color: #fff;
+        background: #284954;
+        border-color: #3b616d;
+    }
+
+    html[data-theme='light'] .app-appearance .workspace-periods a:hover {
+        background: #386572;
+    }
+
+    html[data-theme='light'] .app-appearance .content-wrap .restaurant-table {
+        --table-color: #42566c;
+        background: linear-gradient(
+            130deg,
+            var(--table-color),
+            color-mix(in srgb, var(--table-color) 65%, #182830)
+        );
+        border-color: var(--table-color);
+    }
+
+    html[data-theme='light'] .app-appearance .content-wrap .restaurant-table.is-disponible {
+        --table-color: #236a55;
+    }
+
+    html[data-theme='light'] .app-appearance .content-wrap .restaurant-table.is-ocupada {
+        --table-color: #983a2c;
+    }
+
+    html[data-theme='light'] .app-appearance .content-wrap .restaurant-table.is-reservada {
+        --table-color: #8a6026;
+    }
+
+    html[data-theme='light'] .app-appearance .content-wrap .restaurant-table > :is(strong, small, p) {
+        color: #fff;
+    }
+
+    html[data-theme='light'] .app-appearance .restaurant-table .category-status {
+        color: #fff;
+        background: #ffffff1b;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        :is(.product-photo-empty, .picker-placeholder, .catalog-empty-icon, .product-photo-preview) {
+        background: #355864;
+        color: #fff;
+        border-color: #547480;
+    }
+
+    html[data-theme='light'] .app-appearance .product-photo-preview > span {
+        color: #fff;
+    }
+
+    html[data-theme='light'] .app-appearance .product-picker {
+        background: #deebe6;
+        border-color: #b9d3c6;
+    }
+
+    html[data-theme='light'] .app-appearance .product-picker-card {
+        background: #eaf3ec;
+        border-color: #a9c9b9;
+    }
+
+    html[data-theme='light'] .app-appearance .catalog-search > .app-icon {
+        color: #fff;
+        background: #315863;
+        box-sizing: content-box;
+        padding: 5px;
+        border-radius: 5px;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        .content-wrap
+        :is(
+            .summary-icon,
+            .menu-stat-icon,
+            .report-stat > span,
+            .panel-header,
+            .category-card-header,
+            .report-panel-header,
+            .restaurant-table,
+            .product-photo-empty,
+            .picker-placeholder,
+            .catalog-empty-icon,
+            .product-photo-preview,
+            .category-icon-button,
+            .category-save-button,
+            .category-filter-button,
+            .category-secondary-button,
+            .report-action-button,
+            .order-add-line,
+            .service-view-button,
+            .kitchen-next-button,
+            .kitchen-cancel-button
+        )
+        .app-icon,
+    html[data-theme='light'] .app-appearance .content-wrap .mini-card > .app-icon {
+        color: #fff !important;
+        filter: drop-shadow(0 0 3px #ffffff30);
+    }
+
+    html[data-theme='light'] .app-appearance .theme-picker {
+        background: #d3dfe5;
+        border-color: #b6c8d0;
+    }
+
+    html[data-theme='light'] .app-appearance .theme-choice {
+        color: #fff;
+        background: #405868;
+    }
+
+    html[data-theme='light'] .app-appearance .theme-choice[aria-pressed='true'] {
+        background: #8c6023;
+        border-color: #dba45d;
+    }
+
+    html[data-theme='light'] .app-appearance .hamburger-button {
+        background: #284955;
+        border-color: #3e6571;
+    }
+
+    html[data-theme='light'] .app-appearance .hamburger-lines,
+    html[data-theme='light'] .app-appearance .hamburger-lines::before,
+    html[data-theme='light'] .app-appearance .hamburger-lines::after {
+        background: #fff;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-column {
+        background: color-mix(in srgb, var(--column-accent) 15%, #f2f5f3);
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-column-header {
+        background: linear-gradient(
+            110deg,
+            color-mix(in srgb, var(--column-accent) 78%, #152c31),
+            color-mix(in srgb, var(--column-accent) 55%, #152c31)
+        );
+    }
+
+    html[data-theme='light'] .app-appearance .content-wrap .kitchen-column-header :is(h3, p, .app-icon) {
+        color: #fff;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-column .kitchen-column-header > span {
+        color: #fff;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-column-header > strong {
+        color: #fff;
+        background: #ffffff1a;
+    }
+}
+
+/* Kitchen-only deep amber, steel blue and forest green; workflow unchanged. */
+
+@media screen {
+    html[data-theme] .app-appearance .content-wrap:has(.kitchen-board) .menu-stat-gold {
+        --card-accent: #965a10;
+        --card-neon: #e7b34f;
+    }
+
+    html[data-theme] .app-appearance .content-wrap:has(.kitchen-board) .menu-stat-red {
+        --card-accent: #1f639b;
+        --card-neon: #78acdb;
+    }
+
+    html[data-theme] .app-appearance .content-wrap:has(.kitchen-board) .menu-stat-teal {
+        --card-accent: #14704e;
+        --card-neon: #6bc89a;
+    }
+
+    html[data-theme] .app-appearance .content-wrap:has(.kitchen-board) .menu-stat-green {
+        --card-accent: #236661;
+        --card-neon: #79bfb6;
+    }
+
+    html[data-theme] .app-appearance .content-wrap:has(.kitchen-board) .menu-stat {
+        background: linear-gradient(
+            120deg,
+            var(--card-accent),
+            color-mix(in srgb, var(--card-accent) 70%, #101e28)
+        );
+        border-color: color-mix(in srgb, var(--card-accent) 70%, #17232c);
+        border-left-color: var(--card-neon);
+        box-shadow: 0 5px 14px #18232c20;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .content-wrap:has(.kitchen-board)
+        .menu-stat
+        :is(strong, small, .menu-stat-icon) {
+        color: #fff;
+    }
+
+    html[data-theme] .app-appearance .content-wrap:has(.kitchen-board) .eyebrow {
+        color: #667780;
+    }
+
+    html[data-theme] .app-appearance .kitchen-board .kitchen-column {
+        --column-accent: #965a10;
+        --column-neon: #e7b34f;
+    }
+
+    html[data-theme] .app-appearance .kitchen-board .kitchen-column.is-en_preparacion {
+        --column-accent: #1f639b;
+        --column-neon: #78acdb;
+    }
+
+    html[data-theme] .app-appearance .kitchen-board .kitchen-column.is-lista {
+        --column-accent: #14704e;
+        --column-neon: #6bc89a;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-board .kitchen-column {
+        background: color-mix(in srgb, var(--column-accent) 17%, #dde3e5);
+        border-color: color-mix(in srgb, var(--column-accent) 35%, #b5c0c8);
+        border-top-color: var(--column-accent);
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-board .kitchen-column-header {
+        background: linear-gradient(
+            110deg,
+            var(--column-accent),
+            color-mix(in srgb, var(--column-accent) 72%, #17232c)
+        );
+        border-bottom-color: var(--column-accent);
+    }
+
+    html[data-theme] .app-appearance .kitchen-board .kitchen-column .kitchen-column-header > span {
+        color: #fff;
+    }
+
+    html[data-theme] .app-appearance .kitchen-board .kitchen-column-header .app-icon {
+        color: #fff;
+        filter: drop-shadow(0 0 3px #ffffff25);
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-board .kitchen-ticket {
+        background: #f3f5f6;
+        border-color: #b8c3ca;
+    }
+
+    html[data-theme='light']
+        .app-appearance
+        .kitchen-board
+        .kitchen-column-empty
+        :is(strong, small, .app-icon) {
+        color: #4d5c67;
+    }
+
+    html[data-theme='light'] .app-appearance .kitchen-board :is(.kitchen-location, .kitchen-products li b) {
+        background: #dbe3e8;
+        color: #344b5c;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .content-wrap:has(.kitchen-board)
+        :is(.kitchen-next-button, .category-secondary-button) {
+        color: #fff;
+        background: #354652;
+        border-color: #566c7a;
+    }
+
+    html[data-theme]
+        .app-appearance
+        .content-wrap:has(.kitchen-board)
+        :is(.kitchen-next-button, .category-secondary-button):hover {
+        color: #fff;
+        background: #455d6c;
+    }
+
+    html[data-theme] .app-appearance .content-wrap:has(.kitchen-board) .kitchen-cancel-button {
+        color: #fff;
+        background: #603c40;
+        border-color: #8b5d63;
+    }
+
+    html[data-theme='dark'] .app-appearance .kitchen-board .kitchen-column {
+        background: color-mix(in srgb, var(--column-accent) 14%, #172026);
+        border-color: color-mix(in srgb, var(--column-accent) 55%, #4a555f);
+        border-top-color: var(--column-neon);
+    }
+
+    html[data-theme='dark'] .app-appearance .kitchen-board .kitchen-column-header {
+        background: linear-gradient(
+            110deg,
+            color-mix(in srgb, var(--column-accent) 80%, #17232c),
+            color-mix(in srgb, var(--column-accent) 55%, #17232c)
+        );
+        border-bottom-color: var(--column-accent);
+    }
+
+    html[data-theme='dark'] .app-appearance .kitchen-board .kitchen-ticket {
+        background: #293137;
+        border-color: #4f5e68;
+    }
+
+    html[data-theme='dark']
+        .app-appearance
+        .kitchen-board
+        .kitchen-column-empty
+        :is(strong, small, .app-icon) {
+        color: #b3bfc8;
+    }
+
+    html[data-theme='dark'] .app-appearance .content-wrap:has(.kitchen-board) .eyebrow {
+        color: #b5c3ce;
+    }
+}

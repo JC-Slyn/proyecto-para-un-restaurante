@@ -1,0 +1,240 @@
+/* AVISOS DEL SERVICIO — campana, contador y desplegable de comandas. */
+
+.app-appearance .service-alerts {
+    position: relative;
+    flex-shrink: 0;
+    --alerts-surface: #1b252b;
+    --alerts-border: #40525c;
+    --alerts-text: #eef6f7;
+    --alerts-muted: #b4c7ce;
+    --alerts-accent: #77e2c8;
+}
+
+html[data-theme='light'] .app-appearance .service-alerts {
+    --alerts-surface: #fff;
+    --alerts-border: #ccdce0;
+    --alerts-text: #1c3541;
+    --alerts-muted: #5c707b;
+    --alerts-accent: #166c59;
+}
+
+.app-appearance .service-alerts-toggle {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    cursor: pointer;
+    list-style: none;
+    border: 1px solid var(--alerts-border);
+    border-radius: 12px;
+    background: var(--alerts-surface);
+    color: var(--alerts-accent);
+}
+
+.service-alerts-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.app-appearance .service-alerts-toggle .app-icon {
+    filter: drop-shadow(0 0 5px #57d8b42b);
+}
+
+.app-appearance .service-alerts-toggle:hover,
+.app-appearance .service-alerts[open] > summary {
+    border-color: var(--alerts-accent);
+}
+
+.app-appearance .service-alerts-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 19px;
+    padding: 2px 5px;
+    border-radius: 20px;
+    border: 2px solid var(--alerts-surface);
+    background: #be392c;
+    color: #fff;
+    font-size: 0.6rem;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.app-appearance .service-alerts-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    width: 355px;
+    max-width: calc(100vw - 24px);
+    border: 1px solid var(--alerts-border);
+    background: var(--alerts-surface);
+    color: var(--alerts-text);
+    border-radius: 16px;
+    box-shadow: 0 18px 50px #0005;
+    overflow: hidden;
+}
+
+.service-alerts-panel header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--alerts-border);
+}
+
+.service-alerts-eyebrow {
+    display: block;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--alerts-muted);
+    margin-bottom: 0.3rem;
+}
+
+.app-appearance .service-alerts-panel h2 {
+    font-size: 0.98rem;
+    color: var(--alerts-text);
+    margin: 0;
+    font-weight: 700;
+}
+
+.service-alerts-panel button {
+    height: 36px;
+    width: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--alerts-border);
+    background: transparent;
+    color: var(--alerts-accent);
+    font-size: 1.25rem;
+}
+
+.service-alerts-panel button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.service-alerts-status {
+    padding: 0.7rem 1rem;
+    margin: 0;
+    color: var(--alerts-muted);
+    font-size: 0.68rem;
+}
+
+.service-alerts-list {
+    max-height: min(340px, 45vh);
+    overflow-y: auto;
+    padding: 0 0.6rem;
+    margin: 0;
+    list-style: none;
+}
+
+.service-alerts-list a {
+    display: flex;
+    gap: 0.7rem;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 0.65rem;
+    border-radius: 9px;
+    color: var(--alerts-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--alerts-border);
+}
+
+.service-alerts-list li:last-child a {
+    border-bottom: 0;
+}
+
+.service-alerts-list a:hover {
+    background: color-mix(in srgb, var(--alerts-accent) 9%, transparent);
+}
+
+.service-alerts-list a > span {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.service-alerts-list strong {
+    font-size: 0.82rem;
+    color: var(--alerts-text);
+}
+
+.service-alerts-list small {
+    font-size: 0.72rem;
+    color: var(--alerts-muted);
+}
+
+.service-alerts-list time {
+    font-size: 0.65rem;
+    color: var(--alerts-accent);
+    white-space: nowrap;
+}
+
+.service-alerts-empty {
+    padding: 1.4rem 1rem;
+    margin: 0;
+    color: var(--alerts-muted);
+    font-size: 0.79rem;
+    line-height: 1.6;
+}
+
+.service-alerts-panel footer {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid var(--alerts-border);
+}
+
+.service-alerts-panel footer a {
+    color: var(--alerts-accent);
+    display: flex;
+    justify-content: space-between;
+    text-decoration: none;
+    font-weight: 650;
+    font-size: 0.76rem;
+}
+
+.service-alerts-panel footer small {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--alerts-muted);
+    font-size: 0.61rem;
+}
+
+.service-alerts :is(summary, button, a):focus-visible {
+    outline: 2px solid var(--alerts-accent);
+    outline-offset: 3px;
+}
+
+.service-alerts [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 767px) {
+    .app-appearance .topbar-actions {
+        gap: 0.5rem !important;
+    }
+
+    .app-appearance .service-alerts-panel {
+        position: fixed;
+        right: 12px;
+        top: 78px;
+    }
+
+    .app-appearance .service-alerts-toggle {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+
+    .app-appearance .topbar-title {
+        max-width: 32vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+@media print {
+    .service-alerts {
+        display: none !important;
+    }
+}

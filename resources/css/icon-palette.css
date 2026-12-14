@@ -1,0 +1,82 @@
+/* El trazo del pictograma es independiente del texto del botón y del color de estado. */
+@media screen and (forced-colors: none) {
+    :is(.app-appearance, .login-page) .app-icon {
+        stroke: var(--icon-ink, currentColor);
+    }
+
+    :is(.app-appearance, .login-page) .app-icon [fill='currentColor'] {
+        fill: var(--icon-ink, currentColor);
+    }
+
+    /* Servicio, catálogo y administración. El mismo símbolo conserva su matiz entre vistas. */
+    html[data-theme='dark'] :is(.app-appearance, .login-page) {
+        --icon-ink: #d5dce0;
+
+        [data-icon='panel'] { --icon-ink: #80d8cd; }
+        [data-icon='mesas'] { --icon-ink: #bddb99; }
+        [data-icon='pedidos'] { --icon-ink: #f5ad9d; }
+        [data-icon='cocina'] { --icon-ink: #ffc286; }
+        [data-icon='reloj'], [data-icon='calendario'] { --icon-ink: #eed086; }
+        [data-icon='menu'], [data-icon='plato'] { --icon-ink: #e9c4a3; }
+        [data-icon='categorias'] { --icon-ink: #d3b0e2; }
+        [data-icon='clientes'], [data-icon='telefono'] { --icon-ink: #a6cdef; }
+        [data-icon='usuarios'], [data-icon='candado'] { --icon-ink: #bac2f3; }
+        [data-icon='reportes'], [data-icon='descargar'] { --icon-ink: #8cd6e3; }
+        [data-icon='dinero'], [data-icon='verificar'], [data-icon='mas'] { --icon-ink: #a1dfb7; }
+        [data-icon='editar'] { --icon-ink: #c1cef3; }
+        [data-icon='alerta'], [data-icon='eliminar'] { --icon-ink: #ffa298; }
+        [data-icon='sol'], [data-icon='campana'] { --icon-ink: #f4d391; }
+        [data-icon='luna'] { --icon-ink: #c5b9ee; }
+    }
+
+    /* Modo claro: un solo trazo blanco. Sobre superficies claras se apoya en gris pizarra. */
+    html[data-theme='light'] body.app-appearance .app-shell {
+        --icon-ink: #fff;
+        --icon-slate: #525b61;
+
+        .app-icon {
+            background-color: var(--icon-plate, var(--icon-slate));
+            border-radius: 0.3rem;
+        }
+
+        :is(.sidebar, .summary-icon, .menu-stat-icon, .report-stat, .kitchen-column-header,
+            .kitchen-icon, .restaurant-table-icon, .product-photo-empty, .product-photo-preview,
+            .picker-placeholder, .catalog-empty-icon, .report-panel-header, .category-list-header,
+            .category-save-button, .workspace-primary-link, .order-state-button.is-primary,
+            .category-icon-button.is-danger, .kitchen-next-button, .kitchen-cancel-button,
+            .order-state-button.is-danger, .btn-dark) {
+            --icon-plate: transparent;
+        }
+
+        /* Dejar aire alrededor de las líneas pequeñas sin alterar el tamaño del botón. */
+        :is(.mini-card, .role-action, .category-secondary-button, .category-filter-button,
+            .category-icon-button:not(.is-danger), .order-add-line, .service-view-button,
+            .report-action-button, .report-period, .kitchen-customer) > .app-icon {
+            padding: 0.2rem;
+            box-sizing: content-box;
+        }
+
+        .role-action > .app-icon, .mini-card > .app-icon {
+            padding: 0.38rem;
+            border-radius: 0.55rem;
+        }
+
+        .topbar :is(.theme-picker, .hamburger-button, .service-alerts-toggle) {
+            background: var(--icon-slate);
+            border-color: var(--icon-slate);
+            --icon-plate: transparent;
+        }
+
+        .topbar .theme-choice:hover { background: #434b51; }
+        .topbar .theme-choice[aria-pressed='true'] {
+            background: #30383e;
+            border-color: #a4abaf;
+        }
+
+        .topbar .hamburger-lines,
+        .topbar .hamburger-lines::before,
+        .topbar .hamburger-lines::after {
+            background: var(--icon-ink);
+        }
+    }
+}

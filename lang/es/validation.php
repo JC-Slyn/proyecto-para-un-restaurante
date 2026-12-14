@@ -1,0 +1,27 @@
+<?php
+return [
+    'required' => 'El campo :attribute es obligatorio.', 'present' => 'El campo :attribute debe estar presente.',
+    'string' => 'El campo :attribute debe ser texto.', 'integer' => 'El campo :attribute debe ser un número entero.',
+    'numeric' => 'El campo :attribute debe ser numérico.', 'boolean' => 'Selecciona un estado válido para :attribute.',
+    'email' => 'Introduce un correo válido.', 'unique' => 'El valor de :attribute ya está registrado.',
+    'exists' => 'La selección de :attribute ya no está disponible.', 'in' => 'Selecciona una opción válida para :attribute.',
+    'array' => 'El formato de :attribute no es válido.', 'confirmed' => 'La confirmación de la contraseña no coincide.',
+    'distinct' => 'No repitas el mismo producto.', 'decimal' => 'Usa hasta dos decimales en :attribute.',
+    'date' => 'Introduce una fecha válida.', 'after_or_equal' => 'La fecha :attribute no puede ser anterior a :date.',
+    'min' => ['numeric' => ':attribute debe ser al menos :min.', 'string' => ':attribute debe tener al menos :min caracteres.', 'array' => 'Agrega al menos :min elementos.'],
+    'max' => ['numeric' => ':attribute no puede superar :max.', 'string' => ':attribute no puede superar :max caracteres.', 'array' => 'No se permiten más de :max elementos.'],
+    'attributes' => [
+        'nombre_cliente' => 'nombre del cliente',
+        'mesa_id' => 'mesa',
+        'usuario' => 'nombre de usuario',
+        'nombre' => 'nombre',
+        'correo' => 'correo electrónico',
+        'password' => 'contraseña',
+        'id_rol' => 'rol',
+        'estado' => 'estado',
+        'categoria_id' => 'categoría',
+        'detalles' => 'productos',
+        'hasta' => 'Hasta',
+        'desde' => 'Desde',
+    ],
+];

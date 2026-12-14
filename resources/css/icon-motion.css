@@ -1,0 +1,52 @@
+/* ICONOS ANIMADOS — puntos de giro y partes móviles de cada SVG. */
+
+/* Per-part pivots preserve each icon's resting shape and semantic colors. */
+
+@media screen {
+    .app-icon {
+        transform-box: fill-box;
+        transform-origin: center;
+        overflow: visible;
+    }
+
+    .app-icon [data-motion-part],
+    .app-icon [data-motion-glyph] {
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+
+    .app-icon [data-motion-part='order-lines'],
+    .app-icon [data-motion-part='menu-cover'] {
+        transform-origin: left center;
+    }
+
+    .app-icon [data-motion-part='chef-top'],
+    .app-icon [data-motion-part='cutlery'] {
+        transform-origin: center bottom;
+    }
+
+    .app-icon [data-motion-part='bin-lid'] {
+        transform-box: view-box;
+        transform-origin: 3px 6px;
+    }
+
+    .app-icon [data-motion-part='calendar-page'] {
+        transform-origin: center top;
+    }
+
+    .app-icon [data-motion-part='shackle'] {
+        transform-origin: right bottom;
+    }
+
+    .app-icon[data-icon='campana'] [data-motion-glyph] {
+        transform-origin: center 15%;
+    }
+
+    .app-icon[data-icon='telefono'] {
+        transform-origin: center 30%;
+    }
+
+    .hamburger-lines {
+        transform-origin: center;
+    }
+}

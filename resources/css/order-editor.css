@@ -1,0 +1,138 @@
+/* Edición de pedidos: los pasos, las líneas y el envío pertenecen a un único formulario. */
+@media screen {
+    .order-step-heading,
+    .order-form .order-lines-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-flow: row wrap;
+        gap: 0.5rem 1rem;
+        padding: 1rem 1.15rem 0.45rem;
+    }
+
+    .order-form :is(.order-step-heading, .order-lines-heading) .workspace-step {
+        padding: 0;
+        margin: 0;
+    }
+
+    .order-form .order-grand-total {
+        display: grid;
+        grid-template-columns: auto auto;
+        align-items: baseline;
+        gap: 0.1rem 0.55rem;
+        margin-right: auto;
+        text-align: left;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .order-grand-total > span {
+        grid-column: 1 / -1;
+    }
+    .order-grand-total > small {
+        color: var(--muted-neutral);
+        font-size: 0.78rem;
+    }
+
+    .order-form .product-picker-card [data-in-order] {
+        display: inline-grid;
+        place-items: center;
+        min-inline-size: 2rem;
+        padding: 0.15rem 0.4rem;
+        border-radius: 0.45rem;
+        background: var(--solid-green);
+        color: white;
+        font-size: 0.78rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 767.98px) {
+        /* Al abrir el editor los tres indicadores pasan a una sola fila. */
+        .order-overview:has(~ .workspace-editor[open]) {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.4rem;
+            margin: 0 0 0.8rem !important;
+        }
+
+        .order-overview:has(~ .workspace-editor[open]) > div {
+            width: auto;
+            margin: 0;
+            padding: 0;
+        }
+
+        html[data-theme]
+            body.app-appearance
+            .app-shell
+            .order-overview:has(~ .workspace-editor[open])
+            .menu-stat {
+            min-height: 0;
+            height: 100%;
+            padding: 0.65rem 0.55rem;
+            border-radius: 9px;
+            align-items: center;
+        }
+
+        .order-overview:has(~ .workspace-editor[open]) .menu-stat-icon {
+            display: none;
+        }
+        .order-overview:has(~ .workspace-editor[open]) .menu-stat strong {
+            font-size: 0.97rem;
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+            font-variant-numeric: tabular-nums;
+        }
+        .order-overview:has(~ .workspace-editor[open]) .menu-stat small {
+            font-size: 0.69rem;
+        }
+
+        /* clip conserva los bordes redondeados sin crear otro contenedor de desplazamiento. */
+        .app-appearance .workspace-editor:has(.order-form),
+        .app-appearance .workspace-editor .order-form-card {
+            overflow: clip;
+        }
+
+        html[data-theme] body.app-appearance .app-shell .content-wrap .order-form .order-form-footer {
+            position: sticky;
+            bottom: 0;
+            z-index: 4;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.35rem 0.75rem;
+            padding: 0.65rem 0.85rem max(0.65rem, env(safe-area-inset-bottom));
+            background: var(--panel-neutral);
+            border-top: 1px solid var(--line-neutral);
+            box-shadow: 0 -5px 14px #00000016;
+        }
+
+        html[data-theme] body.app-appearance .content-wrap .order-form-footer .category-form-actions {
+            width: auto;
+            padding: 0;
+            margin: 0;
+            border: 0;
+        }
+
+        @media (max-width: 359.98px) {
+            .order-form .order-grand-total {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        .app-appearance .order-form .order-grand-total strong {
+            font-size: 1.15rem;
+        }
+        .app-appearance .order-form .order-grand-total > span {
+            font-size: 0.77rem;
+            color: var(--muted-neutral);
+        }
+        .order-form :is(input, select, button) {
+            scroll-margin-bottom: 6.5rem;
+        }
+        .order-form .order-lines {
+            padding-bottom: 1.2rem;
+        }
+    }
+}
